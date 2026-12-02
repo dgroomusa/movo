@@ -10,3 +10,13 @@
 - **Local preview:** `python3 serve.py` then open http://localhost:8765/
 
 The Figma source lives in the `ux-growth-project_work` file; `movo-figma-state.json` records the token and frame IDs used to keep it in sync.
+
+## Photo credits
+
+Heber Valley weekend photos are from Wikimedia Commons:
+
+- Deer Creek Reservoir in winter — Eric Ward, CC BY-SA 2.0
+- Heber Valley Railroad 5926 — Jacob Lyman, CC BY-SA 4.0
+- Midway, Utah lane in snow — Ken Lund, CC BY-SA 2.0
+- Mount Timpanogos from Deer Creek Reservoir — Mike Nielsen, CC BY-SA 2.0
+- Winter camp at Deer Creek — Colby Thomas, CC0
