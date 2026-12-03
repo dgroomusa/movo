@@ -786,6 +786,19 @@ function buildGallery() {
   var lab2 = document.createElement('div'); lab2.className = 'glabel'; lab2.textContent = '02b · Interests chips';
   wrap2.appendChild(fr2); wrap2.appendChild(lab2);
   grid.insertBefore(wrap2, grid.children[3]);
+  // extra state: Heber Valley day-by-day
+  selTrip('heber');
+  var src3 = document.getElementById('itin');
+  var wrap3 = document.createElement('div'); wrap3.className = 'gshot';
+  var fr3 = document.createElement('div'); fr3.className = 'gframe';
+  var cl3 = src3.cloneNode(true); cl3.classList.add('on');
+  fr3.appendChild(cl3);
+  var tb3 = document.getElementById('tabbar').cloneNode(true); tb3.classList.remove('hidden'); tb3.removeAttribute('id'); fr3.appendChild(tb3);
+  var lab3 = document.createElement('div'); lab3.className = 'glabel'; lab3.textContent = '12b \u00b7 Day-by-day \u2014 Heber';
+  wrap3.appendChild(fr3); wrap3.appendChild(lab3);
+  var after12 = [].slice.call(grid.children).filter(function(w){ return /12 \u00b7/.test(w.querySelector('.glabel').textContent); })[0];
+  grid.insertBefore(wrap3, after12 ? after12.nextSibling : null);
+  selTrip('cph');
   document.body.appendChild(grid);
   // download-all toolbar
   var bar = document.createElement('div');
