@@ -235,6 +235,16 @@
   .dayc.sel{background:var(--n900);border-color:var(--n900)}
   .dayc.sel .dw,.dayc.sel .dn{color:var(--n0)}
   .dayrow::-webkit-scrollbar{display:none}
+  .tripsel{display:flex;gap:8px;overflow-x:auto;margin-bottom:18px;scrollbar-width:none}
+  .tripsel::-webkit-scrollbar{display:none}
+  .tsel{flex:none;display:flex;align-items:center;gap:9px;padding:5px 16px 5px 5px;border-radius:999px;border:1px solid var(--n300);background:var(--n0);cursor:pointer;font-family:var(--fd);text-align:left;transition:all .15s}
+  .tsel:hover{background:var(--n200)}
+  .tsel .ti{width:32px;height:32px;border-radius:50%;background-size:cover;background-position:center;background-color:var(--n200);flex:none}
+  .tsel .tn{font-weight:600;font-size:13px;color:var(--n900);line-height:1.15}
+  .tsel .td{font-size:10.5px;color:var(--latte);font-weight:500}
+  .tsel.sel{background:var(--n900);border-color:var(--n900)}
+  .tsel.sel .tn{color:var(--n0)}
+  .tsel.sel .td{color:var(--n0);opacity:.7}
   .sw{position:relative;width:42px;height:24px;border-radius:100px;background:var(--n300);cursor:pointer;transition:background .15s;flex-shrink:0}
   .sw::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--n0);transition:left .15s}
   .sw.on{background:var(--forest)}
@@ -592,17 +602,11 @@
   </div></div>
 
   <div class="screen" id="itin"><div class="pad fade" style="padding-bottom:120px">
-    <div style="font-size:13px;color:var(--latte)">Copenhagen, Denmark</div>
-    <h2 class="q" style="margin-bottom:14px">Sep 12–17</h2>
+    <div class="tripsel" id="tripSel"></div>
+    <div style="font-size:13px;color:var(--latte)" id="itinLoc">Copenhagen, Denmark</div>
+    <h2 class="q" style="margin-bottom:14px" id="itinDates">Sep 12–17</h2>
     <div id="itinStatus"></div>
-    <div class="dayrow" id="dayRow">
-      <button class="dayc sel" onclick="selDay(this,'fri')"><span class="dw">FRI</span><span class="dn">12</span></button>
-      <button class="dayc" onclick="selDay(this,'sat')"><span class="dw">SAT</span><span class="dn">13</span></button>
-      <button class="dayc" onclick="selDay(this,'sun')"><span class="dw">SUN</span><span class="dn">14</span></button>
-      <button class="dayc" onclick="selDay(this,'mon')"><span class="dw">MON</span><span class="dn">15</span></button>
-      <button class="dayc" onclick="selDay(this,'tue')"><span class="dw">TUE</span><span class="dn">16</span></button>
-      <button class="dayc" onclick="selDay(this,'wed')"><span class="dw">WED</span><span class="dn">17</span></button>
-    </div>
+    <div class="dayrow" id="dayRow"></div>
     <div id="dayBody"></div>
     </div></div>
 
@@ -837,6 +841,7 @@ function show(id){
   var el = document.getElementById(id);
   el.classList.add('on');
   if (id==='itin' && replanAt) {
+    if (curTrip!=='cph') { curTrip='cph'; DAYS=DAYS_CPH; renderItin(); }
     var key = Object.keys(DAYS).find(function(k){ return DAYS[k].acts.some(function(a){ return a.changed; }); }) || curDay;
     var btn = document.querySelector('#dayRow .dayc[onclick*="\''+key+'\'"]');
     if (btn) selDay(btn, key); else renderDay(key);
@@ -851,9 +856,11 @@ function show(id){
 function go(id){ show(id); }
 var booked = false;
 function renderItinStatus(){
-  document.getElementById('itinStatus').innerHTML = booked
-   ? '<div class="card row" style="cursor:default"><div><div class="s" style="color:var(--forest-t);font-weight:600">Booked · Movo flex active</div><div class="t" style="font-size:15px">$1,480 all-in · Sep 12–17</div></div><button class="chip" style="margin:0" onclick="go(\'booking\')">Manage</button></div>'
-   : '<div class="card row" style="cursor:default"><div><div class="s" style="color:var(--orange7);font-weight:600">Proposed · not booked yet</div><div class="t" style="font-size:15px">$1,480 all-in · Sep 12–17</div></div><button class="chip filled" style="margin:0" onclick="go(\'booking\')">Book it</button></div>';
+  var it = ITINS[curTrip], sum = it.price+' all-in · '+it.dates;
+  var act = curTrip==='cph' ? "go('booking')" : "alert('Prototype: the full booking flow is demoed on the Copenhagen trip.')";
+  document.getElementById('itinStatus').innerHTML = (booked && curTrip==='cph')
+   ? '<div class="card row" style="cursor:default"><div><div class="s" style="color:var(--forest-t);font-weight:600">Booked · Movo flex active</div><div class="t" style="font-size:15px">'+sum+'</div></div><button class="chip" style="margin:0" onclick="'+act+'">Manage</button></div>'
+   : '<div class="card row" style="cursor:default"><div><div class="s" style="color:var(--orange7);font-weight:600">Proposed · not booked yet</div><div class="t" style="font-size:15px">'+sum+'</div></div><button class="chip filled" style="margin:0" onclick="'+act+'">Book it</button></div>';
   if (curDay) renderDay(curDay);
 }
 var tasteDone = false, tasteI = 0, tasteHist = [];
@@ -1191,7 +1198,7 @@ function showTrip(key){
     '<div style="text-align:center;margin-top:10px"><button class="chip" style="border:none" onclick="go(\'feed\')">Back to For you</button></div></div>';
   show('destx');
 }
-var DAYS = {
+var DAYS_CPH = {
  fri: { label:'Friday · arrive easy', travel:{num:'A17', label:'Gate open', cap:'DL 56 · SLC → CPH · seat 14A', m1:['BOARDS','10:05'], m2:['LANDS','15:10']}, acts:[
    {t:'15:40', tt:'Land & check in', ss:'Hotel Bethel · Nyhavn', img:IMGS.cphNyhavn, pos:'center 55%'},
    {t:'18:00', tt:'First wander', ss:'Strøget to the harbour, no map', img:IMGS.cphSquare, pos:'center 35%'},
@@ -1228,7 +1235,52 @@ var DAYS = {
    {t:'13:35', tt:'Fly home', ss:'DL 57 · seat 14A', img:IMGS.cphFlag, pos:'center 40%'}],
   glance:[['9:00','One more kanelsnegl','walk-in'],['11:00','Metro to CPH','ticketed'],['13:35','DL 57 home','on time']] }
 };
+var DAYS_HEBER = {
+ fri: { label:'Friday · leave after work', travel:{num:'45 min', label:'Drive · Provo Canyon', cap:'US-189 past Deer Creek · movo picked the lake road', m1:['LEAVE','5:30'], m2:['ARRIVE','6:15']}, acts:[
+   {t:'5:30', tt:'Up the canyon', ss:'Out of the office, past Timpanogos', img:IMGS.hbTimp, pos:'center 45%'},
+   {t:'6:15', tt:'Check in, Midway', ss:'Swiss-style inn on Main · fireplace room', img:IMGS.hbMidway, pos:'center 55%'},
+   {t:'7:00', tt:'Soup-and-bread dinner', ss:'Two doors down · no reservation needed', img:IMGS.hbCamp, pos:'center 60%'},
+   {t:'8:30', tt:'Stars over the reservoir', ss:'Dark-sky pullout · bring the big coat', img:IMGS.hbLake, pos:'center 45%'}],
+  glance:[['5:30','Drive up','45 min'],['6:15','Check in','booked'],['7:00','Dinner','walk-in'],['8:30','Star walk','free']] },
+ sat: { label:'Saturday · hot water, slow train', acts:[
+   {t:'9:30', tt:'Slow morning, bakery', ss:'No alarm · Midway Main Street', img:IMGS.hbMidway, pos:'center 55%'},
+   {t:'10:30', tt:'Homestead Crater soak', ss:'95° inside the limestone dome · booked', img:IMGS.hbTimp, pos:'center 45%'},
+   {t:'1:00', tt:'Heber Valley Railroad', ss:'Along Deer Creek · window seat, lake side', img:IMGS.hbTrain, pos:'center 55%'},
+   {t:'4:30', tt:'Ice rink at the square', ss:'Skates included · cocoa after', img:IMGS.hbMidway, pos:'center 50%'}],
+  glance:[['9:30','Bakery','walk-in'],['10:30','Crater soak','booked'],['1:00','Scenic train','ticketed'],['4:30','Ice rink','walk-in'],['7:00','Dinner in Heber','reserved']] },
+ sun: { label:'Sunday · snow, chocolate, home', acts:[
+   {t:'10:00', tt:'Soldier Hollow snowshoe', ss:'Olympic trails · 1 hr loop, easy grade', img:IMGS.hbCamp, pos:'center 60%'},
+   {t:'1:00', tt:'Ritual Chocolate, Heber', ss:'Factory café on the way out of town', img:IMGS.hbLake, pos:'center 45%'},
+   {t:'2:30', tt:'Home by 4', ss:'Movo watching canyon road conditions', img:IMGS.hbTimp, pos:'center 45%'}],
+  glance:[['10:00','Snowshoe loop','rentals held'],['1:00','Ritual Chocolate','walk-in'],['2:30','Drive home','45 min']] }
+};
+var ITINS = {
+  cph:   { name:'Copenhagen', loc:'Copenhagen, Denmark', dates:'Sep 12–17', price:'$1,480', thumb:IMGS.cphNyhavn, days:DAYS_CPH,
+           row:[['FRI','12','fri'],['SAT','13','sat'],['SUN','14','sun'],['MON','15','mon'],['TUE','16','tue'],['WED','17','wed']] },
+  heber: { name:'Heber Valley', loc:'Heber Valley, Utah', dates:'Dec 12–14', price:'$380', thumb:IMGS.hbLake, days:DAYS_HEBER,
+           row:[['FRI','12','fri'],['SAT','13','sat'],['SUN','14','sun']] }
+};
+var DAYS = DAYS_CPH;
+var curTrip = 'cph';
 var curDay = 'fri';
+function selTrip(key){
+  curTrip = key; DAYS = ITINS[key].days;
+  if (!DAYS[curDay]) curDay = Object.keys(DAYS)[0];
+  renderItin();
+}
+function renderItin(){
+  var it = ITINS[curTrip];
+  document.getElementById('tripSel').innerHTML = Object.keys(ITINS).map(function(k){
+    var t = ITINS[k];
+    return '<button class="tsel'+(k===curTrip?' sel':'')+'" onclick="selTrip(\''+k+'\')"><span class="ti" style="background-image:url(\''+t.thumb+'\')"></span><span><span class="tn" style="display:block">'+t.name+'</span><span class="td">'+t.dates+'</span></span></button>';
+  }).join('');
+  document.getElementById('itinLoc').textContent = it.loc;
+  document.getElementById('itinDates').textContent = it.dates;
+  document.getElementById('dayRow').innerHTML = it.row.map(function(r){
+    return '<button class="dayc'+(r[2]===curDay?' sel':'')+'" onclick="selDay(this,\''+r[2]+'\')"><span class="dw">'+r[0]+'</span><span class="dn">'+r[1]+'</span></button>';
+  }).join('');
+  renderItinStatus();
+}
 function renderDay(key){
   curDay = key;
   var d = DAYS[key];
@@ -1259,7 +1311,7 @@ function selDay(btn, key){
   renderDay(key);
 }
 function confirmBook(){
-  booked = true; renderItinStatus();
+  booked = true; if (curTrip!=='cph') { curTrip='cph'; DAYS=DAYS_CPH; if (!DAYS[curDay]) curDay='fri'; } renderItin();
   document.getElementById('bookTitle').textContent = 'Booked';
   document.getElementById('bookBack').setAttribute('onclick', "tabTo('itin')");
   document.getElementById('bookBody').innerHTML =
@@ -1349,7 +1401,7 @@ function applyTip(){
 }
 renderCal();
 
-renderItinStatus();
+renderItin();
 
 // time-aware greeting
 (function(){
