@@ -188,6 +188,9 @@
       "388:9134": "movo-14-profile",
       "388:9137": "movo-13-chat",
       "665:2": "day-by-day-heber"
+    },
+    "media": {
+      "669:2": "slides-flip-gif-loop (exports/video/movo-slides-flip.gif, 1440x960, 33 frames, 10 fps)"
     }
   },
   "ramps": {
