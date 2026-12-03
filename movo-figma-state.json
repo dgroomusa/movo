@@ -191,7 +191,8 @@
     },
     "media": {
       "669:2": "slides-flip-gif-loop (exports/video/movo-slides-flip.gif, 1440x960, 33 frames, 10 fps)",
-      "671:2": "slides-flip prototype loop section: 33 frames flip 01..33 (671:3 first), AFTER_TIMEOUT 0.1s NAVIGATE chain, last -> first; flow \"Slides flip loop\""
+      "671:2": "slides-flip prototype loop section: 33 frames flip 01..33 (671:3 first), AFTER_TIMEOUT 0.1s NAVIGATE chain, last -> first; flow \"Slides flip loop\"",
+      "679:1062": "\"Slides flip\" component set: 33 variants state=01..33, AFTER_TIMEOUT 0.1s CHANGE_TO next, last -> first; instance 679:1096 for inline use"
     }
   },
   "ramps": {
