@@ -243,14 +243,9 @@
     "note": "2026-12-07: all 12 sheet frames now carry the -dark.png versions (inverted locally, blue pencil mapped to brand orange); sections 741:6, 743:7, 744:7 filled #0a0a0a, titles #f6f4ef, captions #8a8784. Light originals kept in exports/sketches."
   },
   "sketchSlides": {
-    "note": "2026-12-07: six 1920x1080 slides inserted in movo_brand (436:2551) after logo slide 436:2527; each holds two traced sheets as vector groups (ink #ece9e2 on #0a0a0a). Later slides shifted down 6480. SVG sources in exports/sketches/svg, tracer in tools/trace-sketch.py (threshold 165).",
-    "slides": {
-      "751:267": "01 thumbnails A",
-      "751:272": "01 thumbnails B",
-      "751:277": "02 looser A",
-      "751:282": "02 looser B",
-      "751:287": "03 first pass A",
-      "751:292": "03 first pass B"
-    }
+    "note": "2026-12-07: David replaced the six generated slides with his own single slide 'movo sketches 8' (746:303) in the deck (now inside vertical auto-layout Frame 121076031 753:338). Added to both flip loops between step 03 and 04: prototype flip frame 759:279 (section 671:2, placed at 6080,5880) and variant state=03b 759:293 (set 679:1062). Exported GIF/MOV not regenerated.",
+    "deckSlide": "746:303",
+    "flipFrame": "759:279",
+    "variant": "759:293"
   }
 }
