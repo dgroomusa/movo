@@ -241,5 +241,16 @@
   },
   "sketchesDark": {
     "note": "2026-12-07: all 12 sheet frames now carry the -dark.png versions (inverted locally, blue pencil mapped to brand orange); sections 741:6, 743:7, 744:7 filled #0a0a0a, titles #f6f4ef, captions #8a8784. Light originals kept in exports/sketches."
+  },
+  "sketchSlides": {
+    "note": "2026-12-07: six 1920x1080 slides inserted in movo_brand (436:2551) after logo slide 436:2527; each holds two traced sheets as vector groups (ink #ece9e2 on #0a0a0a). Later slides shifted down 6480. SVG sources in exports/sketches/svg, tracer in tools/trace-sketch.py (threshold 165).",
+    "slides": {
+      "751:267": "01 thumbnails A",
+      "751:272": "01 thumbnails B",
+      "751:277": "02 looser A",
+      "751:282": "02 looser B",
+      "751:287": "03 first pass A",
+      "751:292": "03 first pass B"
+    }
   }
 }
