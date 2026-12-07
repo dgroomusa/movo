@@ -205,7 +205,12 @@
       "740:2": "01 M monograms",
       "740:3": "02 motion & travel symbols",
       "740:4": "03 wordmarks",
-      "741:5": "04 riffs on existing family"
+      "741:5": "04 riffs on existing family",
+      "743:7": "section with 4 looser AI sketch sheets",
+      "743:3": "05 M monograms loose",
+      "743:4": "06 motion symbols loose",
+      "743:5": "07 wordmarks loose",
+      "743:6": "08 existing family loose"
     }
   },
   "ramps": {
@@ -225,6 +230,7 @@
     "phase1b-color-ramps"
   ],
   "pages": {
-    "739:2": "movo — logo sketches"
+    "739:2": "movo — logo sketches",
+    "743:2": "movo — logo sketches, looser"
   }
 }
