@@ -199,6 +199,13 @@
     "flows": {
       "436:2551": "movo brand (presentable brand page; flow starting point restored 2026-12-02)",
       "671:3": "Slides flip loop"
+    },
+    "sketches": {
+      "741:6": "section with 4 AI sketch sheets",
+      "740:2": "01 M monograms",
+      "740:3": "02 motion & travel symbols",
+      "740:4": "03 wordmarks",
+      "741:5": "04 riffs on existing family"
     }
   },
   "ramps": {
@@ -216,5 +223,8 @@
     "phase3-step-indicator",
     "phase3-icons",
     "phase1b-color-ramps"
-  ]
+  ],
+  "pages": {
+    "739:2": "movo — logo sketches"
+  }
 }
