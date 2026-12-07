@@ -210,7 +210,12 @@
       "743:3": "05 M monograms loose",
       "743:4": "06 motion symbols loose",
       "743:5": "07 wordmarks loose",
-      "743:6": "08 existing family loose"
+      "743:6": "08 existing family loose",
+      "744:3": "09 M monograms roughest",
+      "744:4": "10 motion symbols roughest",
+      "744:5": "11 wordmarks roughest",
+      "744:6": "12 existing family roughest",
+      "744:7": "section with 4 roughest AI sketch sheets"
     }
   },
   "ramps": {
@@ -231,6 +236,7 @@
   ],
   "pages": {
     "739:2": "movo — logo sketches",
-    "743:2": "movo — logo sketches, looser"
+    "743:2": "movo — logo sketches, looser",
+    "744:2": "movo — logo sketches, roughest"
   }
 }
