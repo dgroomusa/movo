@@ -4,264 +4,186 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>movo — brand</title>
-<meta name="description" content="movo brand book: foundation, archetype, personality, logo, typography, iconography, color, imagery, merchandise and the app.">
+<meta name="description" content="The movo brand: foundation, identity, type, color, imagery and the app. The AI that knows how you travel.">
+<meta name="theme-color" content="#0a0a0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Stack+Sans+Notch:wght@200..700&family=Stack+Sans+Text:wght@200..700&family=Stack+Sans+Headline:wght@200..700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Notch:wght@200..700&family=Stack+Sans+Text:wght@200..700&family=Stack+Sans+Headline:wght@200..700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="brand/hero.jpg">
 <style>
-  /* ── tokens (from the Figma movo_brand frame) ───────────────────────── */
+  /* ── tokens ─────────────────────────────────────────────────────────── */
   :root {
-    --ink:      #0a0a0a;   /* page background */
-    --orange:   #fe6c30;   /* movo/primary/500 */
-    --on:       #fdfdfb;   /* text on color */
-    --cream:    #f6f4ef;   /* movo/neutral/100 */
-    --label:    #dfdbd1;   /* movo/neutral/300 — section labels */
-    --strong:   #c9c9c4;   /* emphasised body copy */
-    --muted:    #b5b0a6;   /* small meta text */
-    --text-2:   #8a8a8a;   /* body copy on ink (Figma #757575, lifted for 4.5:1) */
-    --dim-lg:   #5d5a53;   /* ghosted display type ≥ 28px (Figma #2d2c28/#413f3a, lifted for 3:1) */
-    --dim-sm:   #85817a;   /* ghosted small type (lifted for 4.5:1) */
+    --ink:      #0a0a0a;
+    --orange:   #fe6c30;
+    --on:       #fdfdfb;
+    --cream:    #f6f4ef;
+    --label:    #dfdbd1;
+    --strong:   #c9c9c4;
+    --muted:    #b5b0a6;
+    --text-2:   #8a8a8a;   /* body on ink, 4.5:1 */
+    --dim-lg:   #5d5a53;   /* ghosted display type, 3:1 */
+    --dim-sm:   #85817a;   /* ghosted small type, 5:1 */
     --hairline: rgba(253, 253, 251, 0.12);
+    --card:     #151513;
 
     --notch:    "Stack Sans Notch", "Helvetica Neue", Arial, sans-serif;
     --text:     "Stack Sans Text", "Helvetica Neue", Arial, sans-serif;
     --headline: "Stack Sans Headline", "Helvetica Neue", Arial, sans-serif;
 
-    --pad: clamp(20px, 7.5vw, 144px);          /* 144px side margin at 1920 */
-    --block: clamp(56px, 7.3vw, 140px);        /* vertical breathing room per section */
+    --pad: clamp(20px, 6vw, 112px);
+    --block: clamp(56px, 7vw, 120px);
+    --nav-h: 56px;
+  }
+  @font-face {                                   /* fallback sized like Stack Sans so the display type doesn't jump */
+    font-family: "Stack Sans Notch Fallback";
+    src: local("Helvetica Neue"), local("Arial");
+    size-adjust: 97%; ascent-override: 92%; descent-override: 22%;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); }
   body {
-    background: var(--ink);
-    color: var(--text-2);
-    font-family: var(--text);
-    font-size: 16px;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    background: var(--ink); color: var(--text-2);
+    font-family: var(--text); font-size: 16px; line-height: 1.5;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
   }
   img, svg { display: block; max-width: 100%; }
   ul { list-style: none; }
   a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  /* ── shared pieces ──────────────────────────────────────────────────── */
+  /* ── nav ────────────────────────────────────────────────────────────── */
+  .nav {
+    position: sticky; top: 0; z-index: 10;
+    height: var(--nav-h);
+    display: flex; align-items: center; gap: 24px;
+    padding-inline: var(--pad);
+    background: rgba(10, 10, 10, 0.86);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .nav .mark { display: flex; align-items: center; flex: none; }
+  .nav .mark img { height: 18px; width: auto; }
+  .nav ul { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+  .nav ul::-webkit-scrollbar { display: none; }
+  .nav a {
+    display: block; padding: 8px 12px; border-radius: 999px;
+    font-size: 14px; color: var(--muted); text-decoration: none; white-space: nowrap;
+    transition: color 120ms, background 120ms;
+  }
+  .nav a:hover { color: var(--on); }
+  .nav a[aria-current="true"] { color: var(--on); background: rgba(253, 253, 251, 0.08); }
+  .nav .cta { margin-left: 8px; color: var(--on); background: var(--orange); }
+  .nav .cta:hover { background: #ff8558; }
+  .skip { position: absolute; left: 16px; top: -48px; z-index: 20; padding: 8px 12px; background: var(--orange); color: var(--on); border-radius: 8px; }
+  .skip:focus { top: 8px; }
+
+  /* ── shared ─────────────────────────────────────────────────────────── */
   .wrap { padding-inline: var(--pad); }
-  .slide {
-    padding-block: var(--block);
-    min-height: min(56.25vw, 1080px);          /* keeps the 16:9 slide rhythm on wide screens */
+  .section { padding-block: var(--block); }
+  .section + .section { border-top: 1px solid var(--hairline); }
+  .section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; margin-bottom: clamp(32px, 4vw, 56px); }
+  .section-head h2 {
+    font-family: var(--notch); font-weight: 700; color: var(--label);
+    font-size: clamp(26px, 2.2vw, 40px); line-height: 1.1; letter-spacing: -0.01em;
   }
-  .slide--auto { min-height: 0; }
+  .section-head p { color: var(--text-2); max-width: 56ch; }
+  .sub { font-family: var(--notch); font-weight: 700; font-size: 20px; line-height: 28px; color: var(--label); }
 
-  .h-section {                                  /* "Typography", "Research/Summary" … */
-    font-family: var(--notch);
-    font-weight: 700;
-    color: var(--label);
-    font-size: clamp(20px, 1.55vw, 29.8px);
-    line-height: 1.2;
-  }
-  .h-section--sm { font-size: 20px; line-height: 28px; }
-
-  .kicker {                                     /* orange sub-heads preceded by the "__" mark */
-    font-family: var(--notch);
-    font-weight: 600;
-    color: var(--orange);
-    font-size: 20px;
-    line-height: 26px;
-  }
+  .kicker { font-family: var(--notch); font-weight: 600; color: var(--orange); font-size: 20px; line-height: 26px; }
   .kicker::before {
-    content: "__" / "";
-    display: block;
-    font-family: var(--text);
-    font-weight: 400;
-    font-size: 18px;
-    line-height: 24px;
-    color: var(--text-2);
-    margin-bottom: 12px;
+    content: "__" / ""; display: block; font-family: var(--text); font-weight: 400;
+    font-size: 18px; line-height: 24px; color: var(--text-2); margin-bottom: 12px;
   }
-  .num { font-size: 16px; line-height: 24px; color: var(--text-2); }
   .copy { font-size: 16px; line-height: 24px; color: var(--text-2); }
   .copy p { margin: 0; }
   .copy .strong { color: var(--strong); font-weight: 500; }
-  .copy .dash { display: block; }
   .copy ul li { padding-left: 1.1em; text-indent: -1.1em; }
   .copy ul li::before { content: "·"; display: inline-block; width: 1.1em; text-indent: 0; }
   .copy .gap { height: 24px; }
 
-  .bleed img { width: 100%; height: auto; }
-  .scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .scroll-x img { width: 100%; min-width: 900px; height: auto; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 20px; border-radius: 999px;
+    font-family: var(--notch); font-weight: 600; font-size: 15px; line-height: 1; text-decoration: none;
+    color: var(--on); background: var(--orange); transition: background 120ms;
+  }
+  .btn:hover { background: #ff8558; }
+  .btn--ghost { background: transparent; color: var(--label); box-shadow: inset 0 0 0 1px rgba(253, 253, 251, 0.25); }
+  .btn--ghost:hover { background: rgba(253, 253, 251, 0.06); }
+  .btn svg { width: 16px; height: 16px; }
 
-  /* ── 01 hero ───────────────────────────────────────────────────────── */
-  .hero {
-    position: relative;
-    height: clamp(420px, 56.25vw, 100svh);
-    overflow: hidden;
-    background: var(--orange);
-  }
-  .hero-img {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    object-fit: cover; object-position: 50% 42%;
-  }
-  .hero-logo {
-    position: absolute; left: 50%; top: 50%;
-    width: clamp(132px, 12.2vw, 235px);
-    transform: translate(-50%, -50%);
-  }
+  /* ── hero ───────────────────────────────────────────────────────────── */
+  .hero { position: relative; height: clamp(420px, 56.25vw, calc(100svh - var(--nav-h))); overflow: hidden; background: var(--orange); }
+  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+  .hero-logo { position: absolute; left: 50%; top: 50%; width: clamp(132px, 12.2vw, 235px); transform: translate(-50%, -50%); }
 
-  /* ── 02 statement ──────────────────────────────────────────────────── */
-  .statement {
-    background: var(--orange);
-    min-height: max(320px, 56.25vw);
-    display: flex;
-    align-items: center;
-    padding-inline: clamp(24px, 5vw, 96px);
-  }
+  .statement { background: var(--orange); padding: clamp(56px, 9vw, 160px) clamp(24px, 5vw, 96px); }
   .statement h1 {
-    font-family: var(--notch);
-    font-weight: 700;
-    color: var(--on);
-    font-size: clamp(44px, 9.375vw, 180px);
-    line-height: 1.05;
-    letter-spacing: -0.033em;
-    text-wrap: balance;
+    font-family: var(--notch); font-weight: 700; color: var(--on);
+    font-size: clamp(44px, 8.5vw, 160px); line-height: 1.02; letter-spacing: -0.033em; text-wrap: balance;
   }
+  .statement p {
+    margin-top: clamp(20px, 2.4vw, 40px); max-width: 30ch;
+    font-family: var(--notch); font-weight: 600; color: var(--on);
+    font-size: clamp(19px, 1.5vw, 28px); line-height: 1.25; letter-spacing: -0.005em;
+  }
+  .statement .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(24px, 3vw, 48px); }
+  .statement .btn { background: var(--ink); }
+  .statement .btn:hover { background: #2d2c28; }
+  .statement .btn--ghost { background: transparent; box-shadow: inset 0 0 0 1px rgba(10, 10, 10, 0.5); color: var(--ink); }
+  .statement .btn--ghost:hover { background: rgba(10, 10, 10, 0.08); }
 
-  /* ── 03 foundation ─────────────────────────────────────────────────── */
-  .foundation-top {
-    display: grid;
-    grid-template-columns: minmax(200px, 1fr) minmax(0, 3fr);
-    gap: 32px clamp(24px, 3vw, 56px);
-    align-items: start;
-  }
-  .foundation-top h2 {
-    font-family: var(--notch); font-weight: 700;
-    color: var(--on); font-size: clamp(28px, 2.1vw, 40px); line-height: 1.1;
-  }
-  .foundation-top .lead-k {
-    font-family: var(--notch); font-weight: 600; color: var(--orange);
-    font-size: clamp(22px, 1.46vw, 28px); line-height: 1.2; letter-spacing: -0.005em;
-  }
-  .foundation-top .lead-k::after {
-    content: "__" / ""; display: block; font-family: var(--text); font-weight: 400;
-    font-size: clamp(22px, 1.46vw, 28px); line-height: 34px; color: var(--text-2);
-  }
-  .foundation-top .lead {
-    font-family: var(--notch); font-weight: 600; color: var(--text-2);
-    font-size: clamp(22px, 1.46vw, 28px); line-height: 1.22; letter-spacing: -0.005em;
-    max-width: 644px;
-  }
-  .foundation-grid {
-    margin-top: clamp(64px, 9vw, 180px);
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 40px clamp(24px, 3vw, 56px);
-  }
-  .foundation-grid > .h-section--sm { grid-column: 1 / -1; margin-bottom: -4px; }
-  .foundation-grid .copy { margin-top: 24px; max-width: 266px; }
-
-  /* ── 04 archetype ─────────────────────────────────────────────────── */
-  .archetype {
-    display: grid;
-    grid-template-columns: minmax(240px, 1fr) minmax(0, 2.4fr);
-    gap: 40px clamp(24px, 4vw, 96px);
-    align-items: start;
-  }
-  .archetype .copy { max-width: 273px; }
+  /* ── foundation ─────────────────────────────────────────────────────── */
+  .foundation-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px clamp(24px, 3vw, 56px); }
+  .foundation-grid .copy { margin-top: 24px; max-width: 30ch; }
+  .archetype { margin-top: clamp(48px, 6vw, 96px); display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 2.2fr); gap: 40px clamp(24px, 4vw, 96px); align-items: start; }
+  .archetype .copy { max-width: 30ch; }
   .archetype .copy .block + .block { margin-top: 24px; }
-  .archetype-wheel { justify-self: end; width: min(100%, 891px); }
+  .archetype-wheel { justify-self: end; width: min(100%, 760px); }
 
-  /* ── 05 sketches ───────────────────────────────────────────────────── */
-  .sketches-row {
-    margin-top: clamp(40px, 6vw, 118px);
-    display: grid;
-    grid-template-columns: 51fr 12fr 18fr;
-    gap: 32px;
-    align-items: start;
-  }
-  .sketches-row .marks { grid-column: 1; }
-  .sketches-row .words { grid-column: 3; }
-  .sketches-row img { width: 100%; height: auto; }
+  /* ── identity ───────────────────────────────────────────────────────── */
+  .identity { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px clamp(24px, 4vw, 96px); align-items: start; }
+  .traits { margin-top: 32px; }
+  .trait { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 clamp(16px, 1.6vw, 32px); }
+  .trait .word { font-family: var(--notch); font-weight: 700; color: #7c786f; font-size: clamp(40px, 4.2vw, 80px); line-height: 1.02; letter-spacing: -0.02em; }
+  .trait .note { font-size: 14px; line-height: 20px; color: var(--text-2); }
+  .logo-col .construction { margin-top: 32px; width: min(100%, 453px); height: auto; }
+  .lockups { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-top: 28px; }
+  .lockup { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 16px; background: var(--card); text-decoration: none; transition: background 120ms; }
+  .lockup:hover { background: #1c1b19; }
+  .lockup.light { background: var(--cream); }
+  .lockup.light:hover { background: #ece9e2; }
+  .lockup img { width: 110px; height: auto; margin: 10px 0 6px; }
+  .lockup span { font-size: 13px; color: var(--muted); }
+  .lockup.light span { color: #5d5a53; }
+  .sketches { margin-top: clamp(48px, 6vw, 96px); display: grid; grid-template-columns: 51fr 12fr 18fr; gap: 32px; align-items: start; }
+  .sketches .marks { grid-column: 1; } .sketches .words { grid-column: 3; }
+  .sketches img { width: 100%; height: auto; }
 
-  /* ── 06 personality + logo ────────────────────────────────────────── */
-  .personality {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    gap: 48px clamp(24px, 4vw, 96px);
-    align-items: start;
-  }
-  .traits { margin-top: clamp(32px, 4vw, 84px); }
-  .trait {
-    display: flex; flex-wrap: wrap; align-items: baseline;
-    gap: 0 clamp(16px, 1.6vw, 32px);
-  }
-  .trait .word {
-    font-family: var(--notch); font-weight: 700; color: var(--dim-lg);
-    font-size: clamp(40px, 4.6vw, 88px); line-height: 1; letter-spacing: -0.02em;
-  }
-  .trait .note { font-size: 13px; line-height: 18px; color: var(--text-2); }
-  .logo-col .construction { margin-top: clamp(32px, 4vw, 84px); width: min(100%, 453px); height: auto; }
-  .logo-col .lockups { display: flex; gap: clamp(24px, 5.6vw, 110px); margin-top: clamp(28px, 3vw, 60px); }
-  .logo-col .lockups img { width: clamp(120px, 8.6vw, 166px); height: auto; }
-
-  /* ── 07 research ──────────────────────────────────────────────────── */
-  .research {
-    margin-top: 48px;
-    display: grid;
-    grid-template-columns: 338fr 430fr 430fr 309fr;
-    gap: 40px clamp(24px, 3vw, 56px);
-    align-items: start;
-  }
-  .research .col > .copy + .copy { margin-top: 48px; }
-
-  /* ── 09 typography specimen ───────────────────────────────────────── */
-  .specimen { position: relative; overflow: hidden; }
-  .alphabet {
-    margin-top: clamp(28px, 4vw, 76px);
-    font-family: var(--text); font-weight: 600; color: var(--dim-lg);
-    font-size: clamp(44px, 8.97vw, 172px); line-height: 0.93; letter-spacing: -0.02em;
-    overflow-wrap: anywhere;
-  }
-  .specimen .h-section--sm { margin-top: clamp(64px, 10vw, 200px); }
-  .fonts {
-    margin-top: 44px;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 40px clamp(24px, 2vw, 40px);
-    max-width: 78%;                           /* leaves room for the clipped "Aa" at the right */
-    position: relative; z-index: 1;
-  }
-  .font .n { font-size: 22px; color: var(--dim-sm); }
-  .font .name {
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; margin-top: 2px;
-  }
-  .font .name b { font-family: var(--notch); font-weight: 700; font-size: 29.8px; line-height: 1.2; color: var(--dim-lg); }
-  .font .name span { font-size: 19px; color: var(--orange); }
-  .font .sample { margin-top: 20px; font-weight: 300; font-size: 20px; line-height: 1.2; color: var(--dim-sm); letter-spacing: 0.05em; }
+  /* ── type ───────────────────────────────────────────────────────────── */
+  .specimen-top { position: relative; overflow: hidden; padding-bottom: clamp(24px, 3vw, 48px); }
+  .alphabet { font-family: var(--text); font-weight: 600; color: var(--dim-lg); font-size: clamp(44px, 8.97vw, 172px); line-height: 0.93; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .fonts { margin-top: clamp(40px, 5vw, 80px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 2vw, 40px); max-width: 78%; position: relative; z-index: 1; }
+  .font .n { font-size: 20px; color: var(--dim-sm); }
+  .font .name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; margin-top: 2px; }
+  .font .name b { font-family: var(--notch); font-weight: 700; font-size: 29.8px; line-height: 1.2; color: var(--label); }
+  .font .name span { font-size: 18px; color: var(--orange); }
+  .font .sample { margin-top: 16px; font-weight: 300; font-size: 20px; line-height: 1.2; color: var(--dim-sm); letter-spacing: 0.05em; }
   .font .sample p:last-child { letter-spacing: 0; }
-  .font--notch .sample { font-family: var(--notch); }
-  .font--headline .sample { font-family: var(--headline); }
-  .font--text .sample { font-family: var(--text); }
-  .aa {
-    position: absolute; right: -0.06em; bottom: -0.28em;
-    font-family: var(--notch); font-weight: 700; color: #ece9e2;
-    font-size: clamp(180px, 26.3vw, 505px); line-height: 1; letter-spacing: -0.025em;
-    pointer-events: none; user-select: none;
-  }
+  .font--notch .sample { font-family: var(--notch); } .font--headline .sample { font-family: var(--headline); } .font--text .sample { font-family: var(--text); }
+  .font code { display: block; margin-top: 12px; font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text-2); }
+  .aa { position: absolute; right: -0.06em; bottom: -0.28em; font-family: var(--notch); font-weight: 700; color: #ece9e2; font-size: clamp(180px, 26.3vw, 505px); line-height: 1; letter-spacing: -0.025em; pointer-events: none; user-select: none; }
 
-  /* ── 10 type ramp ─────────────────────────────────────────────────── */
-  .ramp { margin-top: clamp(40px, 4.7vw, 90px); border-top: 1px solid transparent; }
-  .ramp li {
-    display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: baseline;
-    padding: 22px 0 22px; border-bottom: 1px solid var(--hairline);
-  }
-  .ramp li:first-child { padding-top: 0; }
-  .ramp .n { font-size: 17px; color: var(--muted); }
-  .ramp .s { color: var(--dim-lg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ramp .s.sm { color: var(--dim-sm); }
-  .r1 { font-family: var(--notch); font-weight: 700; font-size: clamp(40px, 4.6vw, 88px); letter-spacing: -0.023em; line-height: 1.1; }
+  .ramp { margin-top: clamp(32px, 4vw, 64px); }
+  .ramp li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--hairline); }
+  .ramp li:first-child { border-top: 1px solid var(--hairline); }
+  .ramp .n { font-size: 15px; color: var(--muted); }
+  .ramp .s { color: var(--label); }
+  .ramp code { font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text-2); white-space: nowrap; }
+  .r1 { font-family: var(--notch); font-weight: 700; font-size: clamp(40px, 4.6vw, 88px); letter-spacing: -0.023em; line-height: 1.05; }
   .r2 { font-family: var(--notch); font-weight: 700; font-size: 40px; }
   .r3 { font-family: var(--notch); font-weight: 700; font-size: 28px; }
   .r4 { font-family: var(--notch); font-weight: 600; font-size: 20px; }
@@ -270,441 +192,461 @@
   .r7 { font-family: var(--text); font-weight: 400; font-size: 13px; }
   .r8 { font-family: var(--text); font-weight: 600; font-size: 11px; letter-spacing: 0.127em; text-transform: uppercase; }
 
-  /* ── 11 voice poster ──────────────────────────────────────────────── */
-  .poster { display: flex; flex-direction: column; }
+  .poster { margin-top: clamp(48px, 6vw, 96px); padding-top: clamp(32px, 4vw, 64px); border-top: 1px solid var(--hairline); }
   .poster-top, .poster-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-  .poster-top .brand { font-family: var(--notch); font-weight: 700; font-size: 28px; color: var(--orange); }
-  .poster-top .meta, .poster-foot span { font-size: 20px; color: var(--muted); }
-  .poster-foot span { font-weight: 600; }
-  .poster-text {
-    margin: clamp(40px, 8.3vw, 160px) 0 clamp(40px, 7vw, 136px);
-    font-family: var(--notch); font-weight: 600; text-transform: uppercase;
-    font-size: clamp(30px, 9.3vw, 184px); line-height: 0.88; letter-spacing: -0.026em;
-    color: var(--dim-lg);
-    white-space: nowrap;                       /* scales with the viewport, so the three lines always fit */
-  }
+  .poster-top .brand { font-family: var(--notch); font-weight: 700; font-size: 24px; color: var(--orange); }
+  .poster-top .meta, .poster-foot span { font-size: 16px; color: var(--muted); }
+  .poster-text { margin: clamp(32px, 5vw, 96px) 0 clamp(32px, 4vw, 72px); font-family: var(--notch); font-weight: 600; text-transform: uppercase; font-size: clamp(30px, 9.3vw, 184px); line-height: 0.88; letter-spacing: -0.026em; color: var(--dim-lg); white-space: nowrap; }
   .poster-text .o { color: var(--orange); letter-spacing: -0.068em; }
   .poster-text .arrow { color: var(--orange); font-weight: 400; letter-spacing: -0.03em; }
 
-  /* ── 12 iconography ───────────────────────────────────────────────── */
-  .icons .h-section--sm { margin-top: clamp(40px, 6.5vw, 128px); }
-  .icons .h-section--sm + img { margin-top: clamp(24px, 2.2vw, 44px); }
+  /* ── icons ──────────────────────────────────────────────────────────── */
+  .icons .sub { margin-top: 8px; }
+  .icons .sub + img { margin-top: 20px; }
   .icons .location { width: 100%; height: auto; }
   .icons .travel { width: min(100%, 1045px); height: auto; }
-  .icons .h-section--sm.second { margin-top: clamp(40px, 5vw, 96px); }
+  .icons .sub.second { margin-top: clamp(32px, 4vw, 64px); }
 
-  /* ── 13 color ─────────────────────────────────────────────────────── */
-  .color {
-    display: grid;
-    grid-template-columns: 1102fr 262fr 262fr 262fr;
-    gap: 10px;
-    aspect-ratio: 16 / 9;
-    background: var(--cream);
+  /* ── color ──────────────────────────────────────────────────────────── */
+  .palette { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  .ramp-col { display: flex; flex-direction: column; gap: 4px; }
+  .ramp-col h3 { font-family: var(--notch); font-weight: 600; font-size: 14px; color: var(--label); margin-bottom: 8px; }
+  .swatch {
+    display: flex; flex-direction: column; justify-content: flex-end; gap: 2px;
+    min-height: 64px; padding: 8px 10px; border-radius: 8px; border: 0; width: 100%;
+    font: 12px/1.3 var(--text); text-align: left; cursor: pointer;
+    transition: transform 120ms;
   }
-  .color-main { display: grid; grid-template-rows: 1fr auto 0.92fr; background: var(--cream); }
-  .color-main .orange { background: var(--orange); padding: clamp(24px, 4vw, 78px) var(--pad); }
-  .color-main .orange .h-section { color: var(--on); }
-  .color-main .tints { display: grid; grid-template-columns: repeat(5, 1fr); height: clamp(18px, 2.4vw, 46px); }
-  .color-main .cream { background: var(--cream); }
-  .color-col { display: grid; grid-template-rows: repeat(10, 1fr); }
+  .swatch:hover { transform: translateX(4px); }
+  .swatch b { font-weight: 500; }
+  .swatch code { font: 11px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; opacity: 0.85; }
+  .swatch.dark-text { color: #2d2c28; }
+  .swatch.light-text { color: var(--on); }
+  .swatch[data-copied]::after { content: "copied"; font-size: 11px; opacity: 0.9; }
+  .color-note { margin-top: 24px; font-size: 14px; color: var(--text-2); }
 
-  /* ── 23 app icon ──────────────────────────────────────────────────── */
-  .appicon {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
-    gap: 48px clamp(24px, 6vw, 120px);
-    padding-left: clamp(20px, 13.85vw, 266px); padding-right: clamp(20px, 22vw, 424px);
-  }
-  .appicon .construction { width: min(100%, 675px); height: auto; }
-  .appicon .icon {
-    width: 147px; height: 147px; border-radius: 26.7px; background: var(--orange);
-    display: grid; place-items: center;
-  }
-  .appicon .icon img { width: 101px; height: 101px; }
+  /* ── imagery ────────────────────────────────────────────────────────── */
+  .gallery { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: clamp(120px, 11vw, 220px); gap: 12px; grid-auto-flow: dense; }
+  .gallery figure { position: relative; overflow: hidden; border-radius: 10px; background: var(--card); }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; }
+  .gallery figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 24px 14px 12px; font-size: 12px; color: var(--on); background: linear-gradient(transparent, rgba(10, 10, 10, 0.7)); opacity: 0; transition: opacity 160ms; }
+  .gallery figure:hover figcaption, .gallery figure:focus-within figcaption { opacity: 1; }
+  .g-4 { grid-column: span 4; grid-row: span 2; }
+  .g-3 { grid-column: span 3; grid-row: span 2; }
+  .g-6 { grid-column: span 6; grid-row: span 3; }
+  .g-5 { grid-column: span 5; grid-row: span 3; }
+  .g-8 { grid-column: span 8; grid-row: span 3; }
 
-  /* ── 28 the "Prototype ›" circle in the screens image is a real link ── */
-  .app-light { position: relative; }
-  .proto-link {
-    position: absolute; left: 16.75%; top: 83.08%; width: 8.32%; aspect-ratio: 1;
-    border-radius: 50%; display: block;
-    outline: 2px solid transparent; outline-offset: 4px;
-    transition: outline-color 120ms ease;
-  }
-  .proto-link:hover, .proto-link:focus-visible { outline-color: var(--orange); }
-  .app-light.scroll-x .proto-link { min-width: 0; }
+  .world { margin-top: clamp(48px, 6vw, 96px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .world figure { border-radius: 12px; overflow: hidden; background: var(--card); }
+  .world figure.full { grid-column: 1 / -1; }
+  .world img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .world figure.full img { aspect-ratio: auto; }
+  .world figure.contain { background: #f4f4f2; }
+  .world figure.contain img { object-fit: contain; }
+  .world figcaption { padding: 12px 4px 0; font-size: 13px; color: var(--muted); }
 
-  /* ── 29 end ───────────────────────────────────────────────────────── */
-  .end {
-    background: var(--orange); min-height: max(360px, 56.25vw);
-    display: grid; place-items: center; padding-inline: var(--pad);
-  }
-  .end p {
-    font-family: var(--notch); font-weight: 700; color: var(--on);
-    font-size: clamp(40px, 4.6vw, 88px); line-height: 1; letter-spacing: -0.02em; text-align: center;
-  }
+  /* ── app ────────────────────────────────────────────────────────────── */
+  .app-icon-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px clamp(24px, 5vw, 96px); align-items: center; margin-bottom: clamp(40px, 5vw, 80px); }
+  .app-icon-row .construction { width: min(100%, 420px); height: auto; }
+  .app-icon-row .icons-dl { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .app-icon-row .icon { width: 120px; height: 120px; }
+  .screens { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+  .screens figure { display: flex; flex-direction: column; gap: 10px; }
+  .screens img { width: 100%; height: auto; border-radius: 22px; }
+  .screens figcaption { font-size: 13px; color: var(--muted); }
+  .screens-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin: clamp(32px, 4vw, 56px) 0 20px; }
+  .screens-head:first-of-type { margin-top: 0; }
+  .screens.light-set { padding: 20px; border-radius: 16px; background: var(--cream); }
+  .screens.light-set figcaption { color: #5d5a53; }
+  .phone { margin-top: clamp(40px, 5vw, 80px); border-radius: 16px; overflow: hidden; }
+  .phone img { width: 100%; height: auto; }
 
-  /* ── responsive ───────────────────────────────────────────────────── */
+  /* ── process ────────────────────────────────────────────────────────── */
+  details.process { border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+  details.process summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 28px 0; }
+  details.process summary::-webkit-details-marker { display: none; }
+  details.process summary h2 { font-family: var(--notch); font-weight: 700; color: var(--label); font-size: clamp(22px, 1.8vw, 32px); line-height: 1.1; }
+  details.process summary p { font-size: 14px; color: var(--text-2); margin-top: 4px; }
+  details.process summary .chev { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1px rgba(253, 253, 251, 0.25); transition: transform 160ms; }
+  details.process[open] summary .chev { transform: rotate(180deg); }
+  details.process .inner { padding-bottom: clamp(40px, 5vw, 80px); }
+  .research { display: grid; grid-template-columns: 338fr 430fr 430fr 309fr; gap: 40px clamp(24px, 3vw, 56px); align-items: start; margin-top: 16px; }
+  .research .col > .copy + .copy { margin-top: 48px; }
+  .flow { margin-top: clamp(40px, 5vw, 72px); border-radius: 16px; overflow: hidden; background: #0f0f0e; }
+  .flow .scroll-x { overflow-x: auto; }
+  .flow img { width: 100%; min-width: 900px; height: auto; }
+
+  /* ── end ────────────────────────────────────────────────────────────── */
+  .end { background: var(--orange); padding: clamp(80px, 12vw, 200px) var(--pad); display: grid; place-items: center; gap: 24px; }
+  .end p { font-family: var(--notch); font-weight: 700; color: var(--on); font-size: clamp(40px, 4.6vw, 88px); line-height: 1; letter-spacing: -0.02em; text-align: center; }
+  .end .row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .end .btn { background: var(--ink); }
+  .end .btn:hover { background: #2d2c28; }
+  footer { padding: 24px var(--pad); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 13px; color: var(--muted); }
+
+  /* ── responsive ─────────────────────────────────────────────────────── */
   @media (max-width: 1100px) {
     .foundation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .research { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .appicon { padding-right: var(--pad); }
+    .palette { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .gallery { grid-template-columns: repeat(6, 1fr); }
+    .g-8, .g-6, .g-5 { grid-column: span 6; }
+    .g-4, .g-3 { grid-column: span 3; }
   }
   @media (max-width: 820px) {
-    .foundation-top { grid-template-columns: 1fr; }
-    .archetype { grid-template-columns: 1fr; }
+    .nav { gap: 12px; }
+    .archetype, .identity, .sketches, .fonts, .world, .app-icon-row { grid-template-columns: 1fr; }
     .archetype-wheel { justify-self: stretch; }
-    .sketches-row { grid-template-columns: 1fr; }
-    .sketches-row .words { grid-column: 1; width: 60%; }
-    .personality { grid-template-columns: 1fr; }
-    .fonts { grid-template-columns: 1fr; max-width: 100%; }
+    .sketches .words { grid-column: 1; width: 60%; }
+    .fonts { max-width: 100%; }
     .aa { position: static; text-align: right; margin: 24px -0.06em -0.3em 0; }
-    .color { grid-template-columns: 1fr; aspect-ratio: auto; gap: 0; }
-    .color-main { aspect-ratio: 16 / 9; }
-    .color-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; height: 60vw; padding: 10px 0; background: var(--cream); }
-    .appicon { grid-template-columns: 1fr; justify-items: start; }
-    .ramp li { grid-template-columns: 48px minmax(0, 1fr); }
-    .ramp .s { white-space: normal; }
+    .world img { aspect-ratio: 3 / 2; }
+    .ramp li { grid-template-columns: 40px minmax(0, 1fr); }
+    .ramp code { grid-column: 2; white-space: normal; }
+    .world figure.full { grid-column: auto; }
   }
   @media (max-width: 560px) {
     .foundation-grid, .research { grid-template-columns: 1fr; }
-    .trait { gap: 2px 0; }
-    .trait .note { flex-basis: 100%; margin-bottom: 12px; }
+    .palette { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 44vw; }
+    .g-8, .g-6, .g-5 { grid-column: span 2; grid-row: span 1; }
+    .g-4, .g-3 { grid-column: span 1; grid-row: span 1; }
+    .trait { gap: 2px 0; } .trait .note { flex-basis: 100%; margin-bottom: 12px; }
     .r2 { font-size: 32px; }
+    .screens { grid-template-columns: repeat(2, 1fr); }
   }
-  @media (min-width: 821px) { .color-cols { display: contents; } }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- 01 · hero -->
-<header class="hero">
-  <img class="hero-img" src="brand/hero.jpg" alt="Two cyclists with orange backpacks ride past a red-orange wall.">
+<nav class="nav" aria-label="Sections">
+  <a class="mark" href="#top" aria-label="movo, back to top"><img src="brand/logo-white.svg" alt=""></a>
+  <ul>
+    <li><a href="#foundation">Foundation</a></li>
+    <li><a href="#identity">Identity</a></li>
+    <li><a href="#type">Type</a></li>
+    <li><a href="#color">Color</a></li>
+    <li><a href="#imagery">Imagery</a></li>
+    <li><a href="#app">App</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a class="cta" href="movo-prototype.html">Prototype</a></li>
+  </ul>
+</nav>
+
+<main id="main">
+<header class="hero" id="top">
+  <img class="hero-img" src="brand/hero.jpg" alt="Two cyclists with orange backpacks ride past a red-orange wall." fetchpriority="high">
   <img class="hero-logo" src="brand/logo-white.svg" alt="movo">
 </header>
 
-<!-- 02 · statement -->
 <section class="statement">
   <h1>Say hi to—movo</h1>
+  <p>An AI-powered travel platform that learns your preferences and automatically creates personalized trips, adjusts itineraries instantly, and handles bookings, recommendations, and travel disruptions.</p>
+  <div class="row">
+    <a class="btn" href="movo-prototype.html">Try the prototype</a>
+    <a class="btn btn--ghost" href="#foundation">Read the brand</a>
+  </div>
 </section>
 
-<!-- 03 · brand foundation -->
-<section class="slide wrap" aria-labelledby="foundation">
-  <div class="foundation-top">
-    <h2 id="foundation">Say Hi to—movo</h2>
-    <div>
-      <p class="lead-k">Your travel companion</p>
-      <p class="lead">An AI-powered travel platform that learns your preferences and automatically creates personalized trips, adjusts itineraries instantly, and handles bookings, recommendations, and travel disruptions.</p>
-    </div>
+<!-- ── Foundation ─────────────────────────────────────────────────────── -->
+<section class="section wrap" id="foundation" aria-labelledby="h-foundation">
+  <div class="section-head">
+    <h2 id="h-foundation">Foundation</h2>
+    <p>Why movo exists, what it is for, and the archetype that shapes how it speaks.</p>
   </div>
-
   <div class="foundation-grid">
-    <h3 class="h-section h-section--sm">Brand Foundation</h3>
+    <div><p class="kicker">Why does movo exist?</p><div class="copy"><p>To remove the stress of travel planning and help people experience the world in ways that feel uniquely theirs.</p></div></div>
+    <div><p class="kicker">Brand Mission</p><div class="copy"><p>Use AI to transform travel planning from a tedious task into an inspiring experience.</p></div></div>
+    <div><p class="kicker">Brand Vision</p><div class="copy"><p>A future where every journey feels personally designed.</p></div></div>
+    <div><p class="kicker">Brand Voice</p><div class="copy"><ul><li>Conversational</li><li>Helpful</li><li>Insightful</li><li>Encouraging</li><li>Confident</li></ul></div></div>
+  </div>
+
+  <div class="archetype">
+    <div class="copy">
+      <p class="kicker">Brand Archetype</p>
+      <div class="gap"></div>
+      <div class="block">
+        <p class="strong">Primary: The Explorer</p><p>—</p><p>Values:</p>
+        <ul><li>Freedom</li><li>Discovery</li><li>Adventure</li></ul>
+        <p>Goal:</p><ul><li>Help people experience more of the world.</li></ul>
+      </div>
+      <div class="block">
+        <p class="strong">Secondary: The Sage</p><p>—</p><p>Values:</p>
+        <ul><li>Knowledge</li><li>Guidance</li><li>Insight</li></ul>
+        <p>Goal:</p><ul><li>Provide trustworthy recommendations</li></ul>
+      </div>
+    </div>
+    <img class="archetype-wheel" src="brand/archetype-wheel.png" width="891" height="805" loading="lazy" decoding="async"
+         alt="Brand archetype wheel. Twelve archetypes ring the wheel, with example brands around the outside. movo's primary archetype, the Explorer, is highlighted in orange, and the secondary, the Sage, in gray.">
+  </div>
+</section>
+
+<!-- ── Identity ───────────────────────────────────────────────────────── -->
+<section class="section wrap" id="identity" aria-labelledby="h-identity">
+  <div class="section-head">
+    <h2 id="h-identity">Identity</h2>
+    <p>The personality, the logo and where it came from.</p>
+  </div>
+  <div class="identity">
     <div>
-      <p class="kicker">Why does movo exist?</p>
-      <div class="copy"><p>To remove the stress of travel planning and help people experience the world in ways that feel uniquely theirs.</p></div>
-    </div>
-    <div>
-      <p class="kicker">Brand Mission</p>
-      <div class="copy"><p>Use AI to transform travel planning from a tedious task into an inspiring experience.</p></div>
-    </div>
-    <div>
-      <p class="kicker">Brand Vision</p>
-      <div class="copy"><p>A future where every journey feels personally designed.</p></div>
-    </div>
-    <div>
-      <p class="kicker">Brand Voice</p>
-      <div class="copy">
-        <ul>
-          <li>Conversational</li><li>Helpful</li><li>Insightful</li><li>Encouraging</li><li>Confident</li>
-        </ul>
+      <p class="kicker">Brand Personality</p>
+      <div class="traits">
+        <div class="trait"><span class="word">Intelligent</span><span class="note">Makes thoughtful recommendations.</span></div>
+        <div class="trait"><span class="word">Curious</span><span class="note">Encourages discovery.</span></div>
+        <div class="trait"><span class="word">Optimistic</span><span class="note">Travel should feel exciting.</span></div>
+        <div class="trait"><span class="word">Adaptable</span><span class="note">Adjusts as plans change.</span></div>
+        <div class="trait"><span class="word">Human</span><span class="note">Helpful, never robotic.</span></div>
       </div>
     </div>
+    <div class="logo-col">
+      <p class="kicker">Movo Logo</p>
+      <img class="construction" src="brand/logo-construction.svg" width="453" height="245" loading="lazy" alt="movo logo construction: the four letterforms built from circles, a triangle and bars inside a dashed guide box.">
+      <div class="lockups">
+        <a class="lockup" href="brand/logo-orange.svg" download="movo-logo-orange.svg"><img src="brand/logo-orange.svg" width="166" height="42" alt="movo logo, orange"><span>Orange · SVG</span></a>
+        <a class="lockup light" href="brand/logo-gray.svg" download="movo-logo-dark.svg"><img src="brand/logo-gray.svg" width="166" height="42" alt="movo logo, dark"><span>Dark · SVG</span></a>
+        <a class="lockup" href="brand/logo-white.svg" download="movo-logo-white.svg"><img src="brand/logo-white.svg" width="166" height="42" alt="movo logo, white"><span>White · SVG</span></a>
+      </div>
+    </div>
+  </div>
+
+  <p class="kicker" style="margin-top: clamp(48px, 6vw, 96px)">Mark and Logo Sketches</p>
+  <div class="sketches" style="margin-top: 32px">
+    <img class="marks" src="brand/sketches-marks.svg" width="981" height="676" loading="lazy" alt="A grid of thirty mark sketches: pins, arrows, luggage, mountains, stylized m shapes.">
+    <img class="words" src="brand/sketches-words.svg" width="338" height="676" loading="lazy" alt="Ten hand-lettered movo wordmark sketches.">
   </div>
 </section>
 
-<!-- 04 · brand archetype -->
-<section class="slide wrap archetype" aria-labelledby="archetype">
-  <div class="copy">
-    <p class="kicker" id="archetype">Brand Archetype</p>
-    <div class="gap"></div>
-    <div class="block">
-      <p class="strong">Primary: The Explorer</p>
-      <p>—</p>
-      <p>Values:</p>
-      <ul><li>Freedom</li><li>Discovery</li><li>Adventure</li></ul>
-      <p>Goal:</p>
-      <ul><li>Help people experience more of the world.</li></ul>
-    </div>
-    <div class="block">
-      <p class="strong">Secondary: The Sage</p>
-      <p>—</p>
-      <p>Values:</p>
-      <ul><li>Knowledge</li><li>Guidance</li><li>Insight</li></ul>
-      <p>Goal:</p>
-      <ul><li>Provide trustworthy recommendations</li></ul>
-    </div>
+<!-- ── Type ───────────────────────────────────────────────────────────── -->
+<section class="section wrap" id="type" aria-labelledby="h-type">
+  <div class="section-head">
+    <h2 id="h-type">Typography</h2>
+    <p>Stack Sans in three cuts. Notch for display and interface, Headline for expressive moments, Text for reading.</p>
   </div>
-  <img class="archetype-wheel" src="brand/archetype-wheel.png" width="891" height="805"
-       alt="Brand archetype wheel. Twelve archetypes ring the wheel, with example brands around the outside. movo's primary archetype, the Explorer, is highlighted in orange, and the secondary, the Sage, in gray.">
-</section>
-
-<!-- 05 · mark and logo sketches -->
-<section class="slide wrap slide--auto" aria-labelledby="sketches">
-  <p class="kicker" id="sketches">Mark and Logo Sketches</p>
-  <div class="sketches-row">
-    <img class="marks" src="brand/sketches-marks.svg" width="981" height="676" alt="A grid of thirty mark sketches: pins, arrows, luggage, mountains, stylized m shapes.">
-    <img class="words" src="brand/sketches-words.svg" width="338" height="676" alt="Ten hand-lettered movo wordmark sketches.">
-  </div>
-</section>
-
-<!-- 06 · personality + logo -->
-<section class="slide wrap personality" aria-labelledby="personality">
-  <div>
-    <p class="kicker" id="personality">Brand Personality</p>
-    <div class="traits">
-      <div class="trait"><span class="word">Intelligent</span><span class="note">Makes thoughtful recommendations.</span></div>
-      <div class="trait"><span class="word">Curious</span><span class="note">Encourages discovery.</span></div>
-      <div class="trait"><span class="word">Optimistic</span><span class="note">Travel should feel exciting.</span></div>
-      <div class="trait"><span class="word">Adaptable</span><span class="note">Adjusts as plans change.</span></div>
-      <div class="trait"><span class="word">Human</span><span class="note">Helpful, never robotic.</span></div>
-    </div>
-  </div>
-  <div class="logo-col">
-    <p class="kicker">Movo Logo</p>
-    <img class="construction" src="brand/logo-construction.svg" width="453" height="245" alt="movo logo construction: the four letterforms built from circles, a triangle and bars inside a dashed guide box.">
-    <div class="lockups">
-      <img src="brand/logo-orange.svg" width="166" height="42" alt="movo logo in orange">
-      <img src="brand/logo-gray.svg" width="166" height="42" alt="movo logo in dark gray">
-    </div>
-  </div>
-</section>
-
-<!-- 07 · research summary -->
-<section class="slide wrap" aria-labelledby="research">
-  <h2 class="h-section h-section--sm" id="research">Research/Summary</h2>
-  <div class="research">
-    <div class="col">
-      <div class="copy">
-        <p class="num">01</p>
-        <p class="kicker" style="--k:1">Industry</p>
-        <div class="gap"></div>
-        <p class="strong">AI Travel &amp; Trip Planning</p>
-        <p>The travel industry is shifting from search-based planning ("find me a hotel") toward recommendation-based planning ("build me the perfect trip").</p>
-        <div class="gap"></div>
-        <p>—</p>
-        <p class="strong">Consumers:</p>
-        <ul><li>Too many booking options</li><li>Fragmented travel tools</li><li>Generic recommendations</li><li>Time-consuming research</li></ul>
-        <div class="gap"></div>
-        <p>—</p>
-        <p class="strong">Trends:</p>
-        <ul><li>Hyper-personalized travel</li><li>AI itinerary generation</li><li>Predictive travel recommendations</li><li>Real-time trip adjustments</li><li>Voice-based travel assistants</li><li>Sustainable travel suggestions</li><li>Personalized loyalty programs</li><li>Seamless booking ecosystems</li></ul>
-      </div>
-    </div>
-    <div class="col">
-      <div class="copy">
-        <p class="num">02</p>
-        <p class="kicker">Primary Audience</p>
-        <div class="gap"></div>
-        <p class="strong">Modern Explorers (25–60)</p>
-        <ul><li>Tech-savvy</li><li>Frequent travelers</li><li>Digital-first lifestyle</li><li>Value experiences over possessions</li><li>Use multiple travel apps</li></ul>
-        <p>—</p>
-        <p>Goals:</p>
-        <ul><li>Save planning time</li><li>Discover unique experiences</li><li>Travel confidently</li></ul>
-        <p>—</p>
-        <p>Pain Points:</p>
-        <ul><li>Research fatigue</li><li>Decision overload</li><li>Lack of personalization</li></ul>
-      </div>
-      <div class="copy">
-        <p class="kicker">Secondary Audience</p>
-        <div class="gap"></div>
-        <p class="strong">Business Travelers</p>
-        <p>—</p>
-        <p>Goals:</p>
-        <ul><li>Efficient planning</li><li>Last-minute flexibility</li></ul>
-        <p>—</p>
-        <p>Pain Points:</p>
-        <ul><li>Constant itinerary changes</li><li>Managing bookings</li></ul>
-      </div>
-    </div>
-    <div class="col">
-      <div class="copy">
-        <p class="num">03</p>
-        <p class="kicker">Competitors</p>
-        <div class="gap"></div>
-        <p class="strong">Direct</p>
-        <p>Google Travel</p>
-        <ul><li>Comprehensive</li><li>Lacks personality</li></ul>
-        <div class="gap"></div>
-        <p>Tripadvisor</p>
-        <ul><li>Massive review database</li><li>Overwhelming experience</li></ul>
-        <div class="gap"></div>
-        <p>Hopper</p>
-        <ul><li>Strong predictions</li><li>Limited trip-building</li></ul>
-        <div class="gap"></div>
-        <p>GuideGeek</p>
-        <ul><li>AI-first travel assistant</li></ul>
-        <div class="gap"></div>
-        <p>Mindtrip</p>
-        <ul><li>Emerging AI travel planner</li></ul>
-        <div class="gap"></div>
-        <p>Naven</p>
-        <ul><li>Emerging AI travel planner</li></ul>
-        <div class="gap"></div>
-        <p class="strong">Indirect</p>
-        <ul><li>Airbnb Experiences</li><li>Expedia</li><li>Kayak</li><li>Booking.com</li></ul>
-      </div>
-    </div>
-    <div class="col">
-      <div class="copy">
-        <p class="num">04</p>
-        <p class="kicker">Opportunity</p>
-        <div class="gap"></div>
-        <p>Most travel tools focus on booking.</p>
-        <p>Few focus on becoming a trusted travel companion.</p>
-        <div class="gap"></div>
-        <p class="strong">Positioning:</p>
-        <ul>
-          <li>"The AI that knows how you travel."</li>
-          <li>Make the brand feel less like a booking platform and more like “an AI co-pilot for life experiences.”</li>
-          <li>Should be a richer visual identity opportunities than another travel-booking brand.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 08 · doors -->
-<figure class="bleed"><img src="brand/doors.jpg" width="1920" height="1804" alt="Two people in orange, seen from behind on blue scooters, stand between an orange door on a blue wall and a blue door on an orange wall."></figure>
-
-<!-- 09 · typography specimen -->
-<section class="slide wrap specimen" aria-labelledby="typography">
-  <h2 class="h-section" id="typography">Typography</h2>
-  <p class="alphabet" aria-label="Alphabet specimen">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
-  <p class="h-section h-section--sm">Stack Sans</p>
+  <div class="specimen-top">
+  <p class="alphabet" aria-hidden="true">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
   <div class="fonts">
     <div class="font font--notch">
       <p class="n">01</p>
       <p class="name"><b>Notch</b><span>/ display &amp; interface</span></p>
       <div class="sample"><p>abcdefghijklmnopqrstuvwxyz</p><p>0123456789 ?!&amp;@$€→</p></div>
+      <code>font-family: "Stack Sans Notch"</code>
     </div>
     <div class="font font--headline">
       <p class="n">02</p>
       <p class="name"><b>Headline</b><span>/ expressive moments</span></p>
       <div class="sample"><p>abcdefghijklmnopqrstuvwxyz</p><p>0123456789 ?!&amp;@$€→</p></div>
+      <code>font-family: "Stack Sans Headline"</code>
     </div>
     <div class="font font--text">
       <p class="n">03</p>
       <p class="name"><b>Text</b><span>/ reading &amp; UI copy</span></p>
       <div class="sample"><p>abcdefghijklmnopqrstuvwxyz</p><p>0123456789 ?!&amp;@$€→</p></div>
+      <code>font-family: "Stack Sans Text"</code>
     </div>
   </div>
   <p class="aa" aria-hidden="true">Aa</p>
-</section>
+  </div>
 
-<!-- 10 · type ramp -->
-<section class="slide wrap" aria-labelledby="ramp">
-  <h2 class="h-section h-section--sm" id="ramp">Typography Scale / Style</h2>
+  <p class="sub" style="margin-top: clamp(32px, 4vw, 64px)">Scale</p>
   <ul class="ramp">
-    <li><span class="n">01</span><span class="s r1">Numeral XL · Notch Bold · 88</span></li>
-    <li><span class="n">02</span><span class="s r2">Display · Notch Bold · 40</span></li>
-    <li><span class="n">03</span><span class="s r3">Title 1 · Notch Bold · 28</span></li>
-    <li><span class="n">04</span><span class="s sm r4">Title 2 · Notch SemiBold · 20</span></li>
-    <li><span class="n">05</span><span class="s sm r5">Body · Text Regular · 16</span></li>
-    <li><span class="n">06</span><span class="s sm r6">Callout · Text Medium · 15</span></li>
-    <li><span class="n">07</span><span class="s sm r7">Caption · Text Regular · 13</span></li>
-    <li><span class="n">08</span><span class="s sm r8">Overline · Text SemiBold · 11</span></li>
+    <li><span class="n">01</span><span class="s r1">Numeral XL</span><code>Notch 700 · 88/88 · -2px</code></li>
+    <li><span class="n">02</span><span class="s r2">Display</span><code>Notch 700 · 40/44</code></li>
+    <li><span class="n">03</span><span class="s r3">Title 1</span><code>Notch 700 · 28/34 · -0.5px</code></li>
+    <li><span class="n">04</span><span class="s r4">Title 2</span><code>Notch 600 · 20/26</code></li>
+    <li><span class="n">05</span><span class="s r5">Body</span><code>Text 400 · 16/24</code></li>
+    <li><span class="n">06</span><span class="s r6">Callout</span><code>Text 500 · 15/22</code></li>
+    <li><span class="n">07</span><span class="s r7">Caption</span><code>Text 400 · 13/18</code></li>
+    <li><span class="n">08</span><span class="s r8">Overline</span><code>Text 600 · 11/16 · 1.4px · caps</code></li>
   </ul>
-</section>
 
-<!-- 11 · voice poster -->
-<section class="slide wrap poster" aria-label="Voice poster">
-  <div class="poster-top">
-    <span class="brand">movo®</span>
-    <span class="meta">Stack Sans Notch · Bold</span>
+  <div class="poster" aria-label="Voice poster">
+    <div class="poster-top"><span class="brand">movo®</span><span class="meta">Stack Sans Notch · Bold</span></div>
+    <p class="poster-text"><span class="o">movo——</span>the AI that<br>knows how<br><span class="o">——</span>you travel<span class="arrow">→</span></p>
+    <div class="poster-foot"><span>↳ © 2026</span><span>movo.travel</span></div>
   </div>
-  <p class="poster-text">
-    <span class="o">movo——</span>the AI that<br>
-    knows how<br>
-    <span class="o">——</span>you travel<span class="arrow">→</span>
-  </p>
-  <div class="poster-foot">
-    <span>↳ © 2026</span>
-    <span>movo.travel</span>
+
+  <div class="icons" style="margin-top: clamp(48px, 6vw, 96px)">
+    <p class="sub">Iconography</p>
+    <p class="sub second" style="font-weight: 600; color: var(--muted)">Location</p>
+    <img class="location" src="brand/icons-location.svg" width="1642" height="107" loading="lazy" alt="Eleven landmark icons: Eiffel Tower, Arc de Triomphe, Big Ben, Golden Gate, Tower Bridge, crest, flag, Empire State Building, pagoda, Statue of Liberty, church.">
+    <p class="sub second" style="font-weight: 600; color: var(--muted)">Travel</p>
+    <img class="travel" src="brand/icons-travel.svg" width="1045" height="142" loading="lazy" alt="Two rows of travel icons: bus, ship, bicycle, train, cable car, scooter, car, globe, luggage, passport, map, plane and more.">
   </div>
 </section>
 
-<!-- 12 · iconography -->
-<section class="slide wrap icons" aria-labelledby="iconography">
-  <h2 class="h-section" id="iconography">Iconography</h2>
-  <p class="h-section h-section--sm">Location</p>
-  <img class="location" src="brand/icons-location.svg" width="1642" height="107" alt="Eleven landmark icons: Eiffel Tower, Arc de Triomphe, Big Ben, Golden Gate, Tower Bridge, crest, flag, Empire State Building, pagoda, Statue of Liberty, church.">
-  <p class="h-section h-section--sm second">Travel</p>
-  <img class="travel" src="brand/icons-travel.svg" width="1045" height="142" alt="Two rows of travel icons: bus, ship, bicycle, train, cable car, scooter, car, globe, luggage, passport, map, plane and more.">
+<!-- ── Color ──────────────────────────────────────────────────────────── -->
+<section class="section wrap" id="color" aria-labelledby="h-color">
+  <div class="section-head">
+    <h2 id="h-color">Color</h2>
+    <p>Orange leads. Warm neutrals carry the page. The secondary ramps are for imagery, data and moments of play. Click a swatch to copy its hex.</p>
+  </div>
+  <div class="palette" id="palette">
+    <div class="ramp-col" data-name="Orange" data-colors="8c3410 Orange 900|d5511b Orange 700|fe6c30 movo orange · 500|ffa377 Orange 300|ffe3d5 Orange 100"></div>
+    <div class="ramp-col" data-name="Neutral" data-colors="2d2c28 Ink · 900|413f3a Neutral 800|5d5a53 Neutral 700|7c786f Neutral 600|a09c91 Neutral 500|c5c1b6 Neutral 400|dfdbd1 Neutral 300|ece9e2 Neutral 200|f6f4ef Cream · 100|fdfdfb Paper · 0"></div>
+    <div class="ramp-col" data-name="Green" data-colors="2e3524 Green 900|3e7a67 Green 700|67a397 Green 500|accab2 Darlington · 300|e4eee3 Mint wash · 100"></div>
+    <div class="ramp-col" data-name="Amber" data-colors="7a4610 Amber 900|c2701a Amber 700|e8ab46 Beeswax · 500|f2ce8a Amber 300|fff1b4 Postcard · 100"></div>
+    <div class="ramp-col" data-name="Gold" data-colors="55490b Gold 900|847113 Gold 700|b0981e Gold 500|cdba4e Sand · 300|f1e6c0 Gold 100"></div>
+    <div class="ramp-col" data-name="Pink" data-colors="983139 Pink 900|e4737b Pink 700|f49ca0 Pink 500|ffcdd0 Pink 300|fbdcda Pink 100"></div>
+  </div>
+  <p class="color-note">Body copy on ink uses Neutral 500 and up. Ghosted display type sits at Neutral 700, the lightest that still reads at 3:1.</p>
 </section>
 
-<!-- 13 · color -->
-<section class="color" aria-label="Color palette">
-  <div class="color-main">
-    <div class="orange"><h2 class="h-section">Color</h2></div>
-    <div class="tints" aria-hidden="true">
-      <div style="background:#8c3410"></div><div style="background:#d5511b"></div><div style="background:#fe6c30"></div><div style="background:#ffa377"></div><div style="background:#ffe3d5"></div>
+<!-- ── Imagery ────────────────────────────────────────────────────────── -->
+<section class="section wrap" id="imagery" aria-labelledby="h-imagery">
+  <div class="section-head">
+    <h2 id="h-imagery">Imagery</h2>
+    <p>Centered, symmetrical, saturated. People face the camera, colors match the brand, and every frame could be a postcard.</p>
+  </div>
+  <div class="gallery" id="gallery"></div>
+
+  <div class="world">
+    <figure class="full"><img src="brand/billboard-cardigan.jpg" width="1920" height="2160" loading="lazy" decoding="async" alt="A pink movo billboard reading Your Smart Travel Companion inside a wood-panelled terminal, and a person wearing an orange movo cardigan."><figcaption>Out-of-home and apparel</figcaption></figure>
+    <figure><img src="brand/merch.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="movo merchandise: an orange tote, a notebook, a black packing cube, a beanie and luggage tags."><figcaption>Merchandise</figcaption></figure>
+    <figure class="contain"><img src="brand/suitcase.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="An orange hard-shell suitcase with the movo mark on a cream background."><figcaption>Luggage</figcaption></figure>
+    <figure><img src="brand/instagram.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="Three movo Instagram posts, each a travel portrait above a colored block with the movo logo."><figcaption>Social</figcaption></figure>
+    <figure><img src="brand/airport.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="A movo poster on an airport display: Your smart travel companion."><figcaption>Airport display</figcaption></figure>
+  </div>
+</section>
+
+<!-- ── App ────────────────────────────────────────────────────────────── -->
+<section class="section wrap" id="app" aria-labelledby="h-app">
+  <div class="section-head">
+    <h2 id="h-app">The app</h2>
+    <p>The brand in use. Onboarding in dark, planning and the trip itself in light.</p>
+    <a class="btn" href="movo-prototype.html" style="margin-left:auto">Open the prototype</a>
+  </div>
+  <div class="app-icon-row">
+    <img class="construction" src="brand/appicon-construction.svg" width="675" height="675" loading="lazy" alt="App icon construction grid with the movo arrow mark inside concentric circles.">
+    <div class="icons-dl">
+      <img class="icon" src="brand/movo-app-icon.svg" width="147" height="147" alt="movo app icon: a white arrow mark on orange.">
+      <a class="btn btn--ghost" href="brand/movo-app-icon.svg" download="movo-app-icon.svg">Download icon · SVG</a>
     </div>
-    <div class="cream"></div>
   </div>
-  <div class="color-cols">
-    <div class="color-col" aria-label="Neutrals">
-      <div style="background:#2d2c28"></div><div style="background:#413f3a"></div><div style="background:#5d5a53"></div><div style="background:#7c786f"></div><div style="background:#a09c91"></div><div style="background:#c5c1b6"></div><div style="background:#dfdbd1"></div><div style="background:#ece9e2"></div><div style="background:#f6f4ef"></div><div style="background:#fdfdfb"></div>
-    </div>
-    <div class="color-col" aria-label="Greens and ambers">
-      <div style="background:#2e3524"></div><div style="background:#3e7a67"></div><div style="background:#67a397"></div><div style="background:#accab2"></div><div style="background:#e4eee3"></div><div style="background:#7a4610"></div><div style="background:#c2701a"></div><div style="background:#e8ab46"></div><div style="background:#f2ce8a"></div><div style="background:#fff1b4"></div>
-    </div>
-    <div class="color-col" aria-label="Golds and pinks">
-      <div style="background:#55490b"></div><div style="background:#847113"></div><div style="background:#b0981e"></div><div style="background:#cdba4e"></div><div style="background:#f1e6c0"></div><div style="background:#983139"></div><div style="background:#e4737b"></div><div style="background:#f49ca0"></div><div style="background:#ffcdd0"></div><div style="background:#fbdcda"></div>
-    </div>
-  </div>
+
+  <div class="screens-head"><p class="sub">Onboarding · dark</p><span style="font-size:13px;color:var(--muted)">8 screens</span></div>
+  <div class="screens" id="screens-dark"></div>
+  <div class="screens-head"><p class="sub">Planning and the trip · light</p><span style="font-size:13px;color:var(--muted)">11 screens</span></div>
+  <div class="screens light-set" id="screens-light"></div>
+
+  <figure class="phone"><img src="brand/phone-hand.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="A hand holds a phone showing the movo splash screen with the color stripes."></figure>
 </section>
 
-<!-- 14–17 · imagery -->
-<figure class="bleed"><img src="brand/images-1.jpg" width="1920" height="1080" alt="Four photographs: a woman with a suitcase before a teal wall of fish, a couple with suitcases, a yellow apartment block, a couple with a dog in front of Big Ben."></figure>
-<figure class="bleed"><img src="brand/images-2.jpg" width="1920" height="1080" alt="Travel photographs in matching mustard and mint outfits with vintage luggage."></figure>
-<figure class="bleed"><img src="brand/images-3.jpg" width="1920" height="1080" alt="A grid of twenty small travel portraits in bold, matching colors."></figure>
-<figure class="bleed"><img src="brand/images-4.jpg" width="1920" height="1080" alt="A boy and girl with suitcases on a cobbled street, a woman in a hedge maze, and a traveler before a pale hotel."></figure>
-<figure class="bleed"><img src="brand/suitcase.jpg" width="1920" height="1319" alt="An orange hard-shell suitcase with the movo mark on a cream background."></figure>
-
-<!-- 18–22 · brand in the world -->
-<figure class="bleed"><img src="brand/billboard-cardigan.jpg" width="1920" height="2160" alt="A pink movo billboard reading Your Smart Travel Companion inside a wood-panelled terminal, and a person wearing an orange movo cardigan."></figure>
-<figure class="bleed"><img src="brand/merch.jpg" width="1920" height="1080" alt="movo merchandise: an orange tote, a notebook, a black packing cube, a beanie and luggage tags."></figure>
-<figure class="bleed"><img src="brand/instagram.jpg" width="1920" height="1080" alt="Three movo Instagram posts, each a travel portrait above a colored block with the movo logo."></figure>
-<figure class="bleed"><img src="brand/airport.jpg" width="1920" height="1080" alt="A movo poster on an airport display: Your smart travel companion."></figure>
-
-<!-- 23 · app icon -->
-<section class="slide wrap appicon" aria-label="App icon">
-  <img class="construction" src="brand/appicon-construction.svg" width="675" height="675" alt="App icon construction grid with the movo arrow mark inside concentric circles.">
-  <div class="icon"><img src="brand/appicon-glyph.svg" width="101" height="101" alt="movo app icon: a white arrow mark on orange."></div>
+<!-- ── Process ────────────────────────────────────────────────────────── -->
+<section class="section wrap" id="process" aria-labelledby="h-process">
+  <details class="process">
+    <summary>
+      <div><h2 id="h-process">Process</h2><p>Research summary, audiences, competitors and the app flow. For the team, not the pitch.</p></div>
+      <span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5l5 5 5-5"/></svg></span>
+    </summary>
+    <div class="inner">
+      <div class="research">
+        <div class="col"><div class="copy">
+          <p class="kicker">Industry</p><div class="gap"></div>
+          <p class="strong">AI Travel &amp; Trip Planning</p>
+          <p>The travel industry is shifting from search-based planning ("find me a hotel") toward recommendation-based planning ("build me the perfect trip").</p>
+          <div class="gap"></div><p class="strong">Consumers:</p>
+          <ul><li>Too many booking options</li><li>Fragmented travel tools</li><li>Generic recommendations</li><li>Time-consuming research</li></ul>
+          <div class="gap"></div><p class="strong">Trends:</p>
+          <ul><li>Hyper-personalized travel</li><li>AI itinerary generation</li><li>Predictive travel recommendations</li><li>Real-time trip adjustments</li><li>Voice-based travel assistants</li><li>Sustainable travel suggestions</li><li>Personalized loyalty programs</li><li>Seamless booking ecosystems</li></ul>
+        </div></div>
+        <div class="col">
+          <div class="copy">
+            <p class="kicker">Primary Audience</p><div class="gap"></div>
+            <p class="strong">Modern Explorers (25–60)</p>
+            <ul><li>Tech-savvy</li><li>Frequent travelers</li><li>Digital-first lifestyle</li><li>Value experiences over possessions</li><li>Use multiple travel apps</li></ul>
+            <div class="gap"></div><p class="strong">Goals:</p><ul><li>Save planning time</li><li>Discover unique experiences</li><li>Travel confidently</li></ul>
+            <div class="gap"></div><p class="strong">Pain Points:</p><ul><li>Research fatigue</li><li>Decision overload</li><li>Lack of personalization</li></ul>
+          </div>
+          <div class="copy">
+            <p class="kicker">Secondary Audience</p><div class="gap"></div>
+            <p class="strong">Business Travelers</p>
+            <div class="gap"></div><p class="strong">Goals:</p><ul><li>Efficient planning</li><li>Last-minute flexibility</li></ul>
+            <div class="gap"></div><p class="strong">Pain Points:</p><ul><li>Constant itinerary changes</li><li>Managing bookings</li></ul>
+          </div>
+        </div>
+        <div class="col"><div class="copy">
+          <p class="kicker">Competitors</p><div class="gap"></div>
+          <p class="strong">Direct</p>
+          <p>Google Travel</p><ul><li>Comprehensive</li><li>Lacks personality</li></ul><div class="gap"></div>
+          <p>Tripadvisor</p><ul><li>Massive review database</li><li>Overwhelming experience</li></ul><div class="gap"></div>
+          <p>Hopper</p><ul><li>Strong predictions</li><li>Limited trip-building</li></ul><div class="gap"></div>
+          <p>GuideGeek</p><ul><li>AI-first travel assistant</li></ul><div class="gap"></div>
+          <p>Mindtrip</p><ul><li>Emerging AI travel planner</li></ul><div class="gap"></div>
+          <p>Naven</p><ul><li>Emerging AI travel planner</li></ul><div class="gap"></div>
+          <p class="strong">Indirect</p><ul><li>Airbnb Experiences</li><li>Expedia</li><li>Kayak</li><li>Booking.com</li></ul>
+        </div></div>
+        <div class="col"><div class="copy">
+          <p class="kicker">Opportunity</p><div class="gap"></div>
+          <p>Most travel tools focus on booking.</p><p>Few focus on becoming a trusted travel companion.</p>
+          <div class="gap"></div><p class="strong">Positioning:</p>
+          <ul><li>"The AI that knows how you travel."</li><li>Make the brand feel less like a booking platform and more like “an AI co-pilot for life experiences.”</li><li>Should be a richer visual identity opportunities than another travel-booking brand.</li></ul>
+        </div></div>
+      </div>
+      <figure class="flow">
+        <div class="scroll-x"><img src="brand/flow.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Flow diagram of the movo app from splash and welcome through taste check, trip setup, proposal, booking, day-by-day plan and disruption alerts."></div>
+      </figure>
+    </div>
+  </details>
 </section>
 
-<!-- 24 · flow diagram -->
-<figure class="bleed scroll-x"><img src="brand/flow.png" width="1920" height="1080" alt="Flow diagram of the movo app from splash and welcome through taste check, trip setup, proposal, booking, day-by-day plan and disruption alerts."></figure>
+<section class="end">
+  <p>Happy Travels.</p>
+  <div class="row"><a class="btn" href="movo-prototype.html">Try the prototype</a><a class="btn btn--ghost" href="#top" style="color:var(--on);box-shadow:inset 0 0 0 1px rgba(253,253,251,0.5)">Back to top</a></div>
+</section>
+</main>
+<footer><span>movo · the AI that knows how you travel</span><span>© 2026 · movo.travel</span></footer>
 
-<!-- 25 · phone -->
-<figure class="bleed"><img src="brand/phone-hand.jpg" width="1920" height="1080" alt="A hand holds a phone showing the movo splash screen with the color stripes."></figure>
+<script>
+  // Swatches: name, hex, copy on click, text color from luminance.
+  document.querySelectorAll('.ramp-col').forEach(col => {
+    const h = document.createElement('h3'); h.textContent = col.dataset.name; col.appendChild(h);
+    col.dataset.colors.split('|').forEach(item => {
+      const [hex, ...rest] = item.split(' '); const name = rest.join(' ');
+      const r = parseInt(hex.slice(0,2),16)/255, g = parseInt(hex.slice(2,4),16)/255, b = parseInt(hex.slice(4,6),16)/255;
+      const lin = c => c <= 0.03928 ? c/12.92 : Math.pow((c+0.055)/1.055, 2.4);
+      const L = 0.2126*lin(r) + 0.7152*lin(g) + 0.0722*lin(b);
+      const btn = document.createElement('button');
+      btn.className = 'swatch ' + (L > 0.3 ? 'dark-text' : 'light-text');
+      btn.style.background = '#' + hex; btn.type = 'button';
+      btn.setAttribute('aria-label', name + ', #' + hex + ', copy hex');
+      btn.innerHTML = '<b>' + name + '</b><code>#' + hex + '</code>';
+      btn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText('#' + hex); btn.dataset.copied = '1'; setTimeout(() => delete btn.dataset.copied, 1200); } catch (e) {}
+      });
+      col.appendChild(btn);
+    });
+  });
 
-<!-- 26 · app screens, dark -->
-<figure class="bleed scroll-x"><img src="brand/app-dark.png" width="1850" height="4096" alt="movo app onboarding screens in dark mode: splash, color stripes, welcome, quick taste check cards and interest chips."></figure>
+  // Gallery: individual photos with lazy loading and two sizes.
+  const photos = [
+    [1,'Woman in gold before a teal wall of fish','g-4'],[2,'Couple in sage and orange under two red fish','g-4'],[3,'Couple in mustard coats before a yellow apartment block','g-4'],
+    [14,'Couple in coral and polka dots before a wall of goldfish','g-6'],[15,'Two people on scooters between an orange door and a blue door','g-6'],
+    [4,'Couple in yellow tweed with a poodle at Westminster','g-3'],[5,'Boy and girl with bow ties on a cobbled street','g-3'],[6,'Girl with a backpack in a hedge maze','g-3'],[7,'Traveler in orange before a pale hotel and pool','g-3'],
+    [8,'Couple in black with teal luggage by the sea','g-4'],[9,'Couple in orange on a mint scooter','g-4'],[10,'Woman in yellow with a green suitcase in a garden','g-4'],
+    [11,'Three friends in camel coats between blue doors','g-4'],[12,'Hotel reception in pink, Tokyo','g-4'],[13,'Two travelers between tall hedges','g-4']
+  ];
+  document.getElementById('gallery').innerHTML = photos.map(([n, alt, cls]) => {
+    const id = String(n).padStart(2,'0');
+    return `<figure class="${cls}"><img src="brand/photo-${id}-800.jpg" srcset="brand/photo-${id}-800.jpg 800w, brand/photo-${id}.jpg 1600w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 50vw, 33vw" loading="lazy" decoding="async" alt="${alt}"><figcaption>${alt}</figcaption></figure>`;
+  }).join('');
 
-<!-- 27 · fish wall -->
-<figure class="bleed"><img src="brand/fishwall.jpg" width="1920" height="1804" alt="A couple in coral and polka dots with a leather suitcase before a teal wall of goldfish."></figure>
+  // App screens.
+  const dark = ['Splash','Splash, color stripes','Color stripes','Welcome','Taste check: live music','Taste check: slow mornings','Taste check: street markets','What do you chase?'];
+  const light = ['When are you going?','Where to?','What’s the budget?','Copenhagen, on your terms','For you','Designing your Copenhagen','Review & book','Day-by-day: Copenhagen','Profile','Chat with movo','Day-by-day: Heber Valley'];
+  const screens = (set, names) => names.map((n, i) => `<figure><img src="brand/screen-${set}-${String(i+1).padStart(2,'0')}.png" width="379" height="820" loading="lazy" decoding="async" alt="${n}"><figcaption>${n}</figcaption></figure>`).join('');
+  document.getElementById('screens-dark').innerHTML = screens('dark', dark);
+  document.getElementById('screens-light').innerHTML = screens('light', light);
 
-<!-- 28 · app screens, light -->
-<figure class="bleed scroll-x app-light">
-  <div style="position:relative; min-width:900px;">
-    <img src="brand/app-light.png" width="1803" height="4096" style="min-width:0" alt="movo app screens in light mode: trip setup, budget, destination, for you, review and book, day-by-day plan, profile and chat.">
-    <a class="proto-link" href="movo-prototype.html" aria-label="Open the movo prototype"></a>
-  </div>
-</figure>
-
-<!-- 29 · end -->
-<section class="end"><p>Happy Travels.</p></section>
-
+  // Nav: mark the section in view.
+  const links = [...document.querySelectorAll('.nav a[href^="#"]')].filter(a => a.getAttribute('href') !== '#top');
+  const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) links.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id ? 'true' : 'false')); });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  targets.forEach(t => io.observe(t));
+</script>
 </body>
 </html>
