@@ -2,7 +2,7 @@
 
 "The AI that knows how you travel." A clickable concept prototype for a personal travel planner, built as a single self-contained HTML file.
 
-- **Prototype:** `movo-prototype.html` (the root `index.html` redirects here)
+- **Prototype:** `movo-prototype.html` (the root `index.html` now redirects to the brand page; the prototype is linked from it)
 - **All screens at once:** add `?gallery` to the URL; `?gallery&dark` for the dark theme
 - **Scope & screen inventory:** `movo-scope.md`
 - **Design system notes:** `movo-design-system.html`
