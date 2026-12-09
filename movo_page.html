@@ -239,12 +239,9 @@
   .app-icon-row .icon { width: 120px; height: 120px; }
   .screens-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
   .screens { display: flex; gap: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: rgba(253, 253, 251, 0.2) transparent; }
-  .screens figure { flex: 0 0 calc(2 * var(--cw) + var(--gutter)); scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; }
+  .screens figure { flex: 0 0 calc(3 * var(--cw) + 2 * var(--gutter)); scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; }
   .screens img { width: 100%; height: auto; border-radius: 18px; }
   .screens figcaption { font-size: 13px; color: var(--muted); }
-  .screens.light-set { padding: var(--gutter); background: var(--cream); }
-  .screens.light-set figcaption { color: #5d5a53; }
-  .screens.light-set figure { flex-basis: calc(2 * var(--cw) + var(--gutter)); }
   .phone { grid-column: 1 / -1; }
   .phone img { width: 100%; height: auto; }
 
@@ -494,7 +491,7 @@
     <div class="group"><div class="screens-head"><p class="sub">Onboarding · dark</p><span style="font-size:13px;color:var(--muted)">8 screens · scroll sideways</span></div>
     <div class="screens" id="screens-dark"></div></div>
     <div class="group"><div class="screens-head"><p class="sub">Planning and the trip · light</p><span style="font-size:13px;color:var(--muted)">11 screens</span></div>
-    <div class="screens light-set" id="screens-light"></div></div>
+    <div class="screens" id="screens-light"></div></div>
     <figure class="phone"><img src="brand/phone-hand.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="A hand holds a phone showing the movo splash screen with the color stripes."></figure>
   </div>
 </section>
