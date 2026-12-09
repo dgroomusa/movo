@@ -1,0 +1,27 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="675" height="675" viewBox="0 0 675 675" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 48096020">
+<rect id="Rectangle 4440" x="80.6367" y="83.7188" width="507.562" height="507.562" rx="91.9658" stroke="white"/>
+<circle id="Ellipse 68" opacity="0.6" cx="335.041" cy="335.959" r="251.969" stroke-width="1.5411" stroke="#5D5A53"/>
+<circle id="Ellipse 69" opacity="0.6" cx="339.042" cy="335.959" r="128.682" stroke-width="1.5411" stroke="#5D5A53"/>
+<path id="Vector 47" opacity="0.6" d="M209.59 1.19209e-07V675" stroke-width="1.5411" stroke="#5D5A53"/>
+<path id="Vector 55" opacity="0.6" d="M468.492 1.19209e-07V675" stroke-width="1.5411" stroke="#5D5A53"/>
+<path id="Vector 48" opacity="0.6" d="M339.041 0V675" stroke-width="1.5411" stroke="#5D5A53"/>
+<path id="Vector 50" opacity="0.6" d="M675 83.2188L5.75573e-06 83.2187" stroke-width="1.5411" stroke="#5D5A53"/>
+<path id="Vector 51" opacity="0.6" d="M675 339.041L5.75573e-06 339.041" stroke-width="1.5411" stroke="#5D5A53"/>
+<path id="Vector 54" opacity="0.6" d="M564.23 565.771L107.997 109.539" stroke-width="1.5411" stroke="#5D5A53"/>
+<path id="Vector 53" opacity="0.6" d="M567 109.541L107.996 568.545" stroke-width="1.5411" stroke="#5D5A53"/>
+<path id="Vector 52" opacity="0.6" d="M675 591.781L5.75573e-06 591.781" stroke-width="1.5411" stroke="#5D5A53"/>
+<g id="Frame 121076012">
+<g id="Mask group">
+<mask id="mask0_0_8" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="inf" y="inf" width="-nan" height="-nan">
+<g id="Subtract">
+</g>
+</mask>
+<g mask="url(#mask0_0_8)">
+</g>
+</g>
+<circle id="Ellipse 11" cx="338.405" cy="333.405" r="173.905" stroke="white"/>
+<path id="Vector 8" d="M310.093 351.622L269.863 341.78C256.449 338.498 255.464 317.416 268.328 312.394C306.943 297.319 355.174 277.12 389.328 265.5C399.426 262.064 408.335 271.676 404.773 281.73L358.531 412.27C354.116 424.733 336.24 423.97 332.904 411.177L319.886 361.267C318.642 356.497 314.881 352.793 310.093 351.622Z" stroke="#FDFDFB"/>
+</g>
+</g>
+</svg>
