@@ -38,7 +38,7 @@
     --cw: calc((100% - 2 * var(--pad) - (var(--cols) - 1) * var(--gutter)) / var(--cols));
     --step: calc(var(--cw) + var(--gutter));
     --line: rgba(253, 253, 251, 0.035);
-    --line-strong: rgba(253, 253, 251, 0.07);
+    --line-strong: rgba(253, 253, 251, 0.035);
     --nav-h: 56px;
     --block: clamp(56px, 7vw, 120px);
   }
@@ -65,7 +65,7 @@
     background-position: var(--pad) 0, var(--pad) 0, calc(100% - var(--pad)) 0;
     background-repeat: repeat-x, repeat-x, no-repeat;
   }
-  .ruled--orange { --line: rgba(10, 10, 10, 0.045); --line-strong: rgba(10, 10, 10, 0.09); background-color: var(--orange); }
+  .ruled--orange { --line: rgba(10, 10, 10, 0.045); --line-strong: rgba(10, 10, 10, 0.045); background-color: var(--orange); }
 
   img, svg { display: block; max-width: 100%; }
   ul { list-style: none; }
