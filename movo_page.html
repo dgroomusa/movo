@@ -227,7 +227,8 @@
   .lightbox { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; }
   .lightbox::backdrop { background: rgba(10, 10, 10, 0.94); }
   .lightbox .frame { position: relative; width: 100%; height: 100%; display: grid; place-items: center; padding: 56px var(--pad); }
-  .lightbox img { max-width: 100%; max-height: calc(100vh - 140px); width: auto; height: auto; object-fit: contain; }
+  .lightbox .stage { width: min(78vh, 88vw); aspect-ratio: 1; background: var(--card); overflow: hidden; }   /* one fixed square frame for every photo */
+  .lightbox img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
   .lightbox .cap { position: absolute; left: var(--pad); bottom: 24px; right: var(--pad); display: flex; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--muted); }
   .lightbox .ctl { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(253, 253, 251, 0.08); color: var(--on); cursor: pointer; display: grid; place-items: center; }
   .lightbox .ctl:hover { background: rgba(253, 253, 251, 0.16); }
@@ -579,7 +580,7 @@
 </main>
 <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
   <div class="frame">
-    <img src="" alt="">
+    <div class="stage"><img src="" alt=""></div>
     <button class="ctl prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 3l-6 6 6 6"/></svg></button>
     <button class="ctl next" type="button" aria-label="Next photo"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3l6 6-6 6"/></svg></button>
     <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
