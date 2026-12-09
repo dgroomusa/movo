@@ -6,7 +6,7 @@
 - **All screens at once:** add `?gallery` to the URL; `?gallery&dark` for the dark theme
 - **Scope & screen inventory:** `movo-scope.md`
 - **Design system notes:** `movo-design-system.html`
-- **Brand book (one page):** `movo-brand.html` — built from the `movo_brand` frame in Figma; its images live in `brand/`
+- **Brand book (one page):** `movo_page.html` — built from the `movo_brand` frame in Figma; its images live in `brand/`
 - **Screen exports (2x PNG):** `exports/`
 - **Local preview:** `python3 serve.py` then open http://localhost:8765/
 
