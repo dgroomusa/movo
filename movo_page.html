@@ -135,8 +135,7 @@
   .statement h1 { font-family: var(--notch); font-weight: 700; color: var(--on); font-size: clamp(44px, 7.4vw, 140px); line-height: 1.0; letter-spacing: -0.033em; text-wrap: balance; }
   .statement .lead { font-family: var(--notch); font-weight: 600; color: var(--on); font-size: clamp(19px, 1.5vw, 26px); line-height: 1.25; letter-spacing: -0.005em; grid-column: span 6; }
   .statement .row { display: flex; flex-wrap: wrap; gap: 12px; }
-  .statement .row .btn--ghost { color: var(--ink); box-shadow: inset 0 0 0 1px rgba(10, 10, 10, 0.5); cursor: pointer; font: inherit; font-family: var(--notch); font-weight: 600; font-size: 15px; }
-  .statement .row .btn--ghost:hover { background: rgba(10, 10, 10, 0.08); }
+  .statement .row button.btn { cursor: pointer; border: 0; }
 
   /* ── foundation ─────────────────────────────────────────────────────── */
   .archetype-wheel { width: 100%; height: auto; }
@@ -355,7 +354,7 @@
   <div class="main">
     <h1>Say hi to—movo</h1>
     <p class="lead">An AI-powered travel platform that learns your preferences and automatically creates personalized trips, adjusts itineraries instantly, and handles bookings, recommendations, and travel disruptions.</p>
-    <div class="row"><a class="btn btn--ink" href="movo-prototype.html">Try the prototype</a><button class="btn btn--ghost" type="button" id="play-flip">Watch the brand flip</button></div>
+    <div class="row"><button class="btn btn--ink" type="button" id="play-flip">Watch the brand flip</button></div>
   </div>
 </section>
 
