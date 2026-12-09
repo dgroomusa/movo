@@ -256,7 +256,6 @@
   .screens { display: flex; gap: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: rgba(253, 253, 251, 0.2) transparent; }
   .screens figure { flex: 0 0 calc(3 * var(--cw) + 2 * var(--gutter)); scroll-snap-align: start; display: flex; flex-direction: column; gap: 20px; }
   .screens img { width: 100%; height: auto; }
-  .screens figcaption { font-size: 13px; color: var(--muted); }
   .scroll-ctl { display: flex; justify-content: flex-end; gap: 8px; }
   .scroll-ctl button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(253, 253, 251, 0.08); color: var(--on); cursor: pointer; display: grid; place-items: center; transition: background 120ms; }
   .scroll-ctl button:hover { background: rgba(253, 253, 251, 0.16); }
@@ -661,7 +660,7 @@
 
   const dark = ['Splash','Splash, color stripes','Color stripes','Welcome','Taste check: live music','Taste check: slow mornings','Taste check: street markets','What do you chase?'];
   const light = ['When are you going?','Where to?','What’s the budget?','Copenhagen, on your terms','For you','Designing your Copenhagen','Review & book','Day-by-day: Copenhagen','Profile','Chat with movo','Day-by-day: Heber Valley'];
-  const screens = (set, names) => names.map((n, i) => `<figure><img src="brand/screen-${set}-${String(i+1).padStart(2,'0')}.png" width="379" height="820" loading="lazy" decoding="async" alt="${n}"><figcaption>${n}</figcaption></figure>`).join('');
+  const screens = (set, names) => names.map((n, i) => `<figure><img src="brand/screen-${set}-${String(i+1).padStart(2,'0')}.png" width="379" height="820" loading="lazy" decoding="async" alt="${n}"></figure>`).join('');
   document.getElementById('screens-dark').innerHTML = screens('dark', dark);
   document.getElementById('screens-light').innerHTML = screens('light', light);
   document.querySelectorAll('.scroll-ctl').forEach(ctl => {
