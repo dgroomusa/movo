@@ -39,7 +39,7 @@
     --step: calc(var(--cw) + var(--gutter));
     --line: rgba(253, 253, 251, 0.035);
     --nav-h: 56px;
-    --block: clamp(56px, 7vw, 120px);
+    --block: clamp(40px, 4.5vw, 72px);   /* one vertical module: section padding and the gap between groups */
   }
   @font-face {
     font-family: "Stack Sans Notch Fallback";
@@ -75,7 +75,9 @@
   /* ── grid primitives ────────────────────────────────────────────────── */
   .grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); padding-inline: var(--pad); }
   .side { grid-column: 1 / 4; }
-  .main { grid-column: 4 / -1; display: grid; grid-template-columns: subgrid; column-gap: var(--gutter); row-gap: 40px; align-content: start; }
+  .main { grid-column: 4 / -1; display: grid; grid-template-columns: subgrid; column-gap: var(--gutter); row-gap: var(--block); align-content: start; }
+  .group { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: var(--gutter); row-gap: 20px; }
+  .group > * { grid-column: 1 / -1; }
   .main > * { grid-column: 1 / -1; }
   .span-3 { grid-column: span 3; } .span-6 { grid-column: span 6; } .span-9 { grid-column: span 9; }
   .side.sticky { position: sticky; top: calc(var(--nav-h) + 28px); align-self: start; }
@@ -121,8 +123,7 @@
   /* ── hero ───────────────────────────────────────────────────────────── */
   .hero { padding-block: var(--gutter) 0; align-items: end; }
   .hero .side { display: flex; flex-direction: column; justify-content: space-between; min-height: 100%; padding-bottom: 8px; }
-  .hero .side .wordmark { width: clamp(120px, 14vw, 220px); }
-  .hero .side .tag { font-family: var(--notch); font-weight: 600; color: var(--label); font-size: clamp(18px, 1.5vw, 24px); line-height: 1.25; max-width: 16ch; margin-top: 24px; }
+  .hero .side .tag { font-family: var(--notch); font-weight: 600; color: var(--label); font-size: clamp(18px, 1.5vw, 24px); line-height: 1.25; max-width: 16ch; margin-top: auto; }
   .hero .side .tag em { font-style: normal; color: var(--orange); }
   .hero .main { row-gap: 0; }
   .hero-photo { position: relative; height: clamp(360px, calc(100svh - var(--nav-h) - 2 * var(--gutter)), 820px); overflow: hidden; }
@@ -141,7 +142,7 @@
   .archetype-wheel { width: 100%; height: auto; }
   .archetype-copy { grid-column: span 3; }
   .archetype-copy .block + .block { margin-top: 23px; }
-  .archetype { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: var(--gutter); row-gap: 32px; align-items: start; }
+  .archetype { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: var(--gutter); row-gap: var(--block); align-items: start; }
   .archetype .archetype-wheel { grid-column: 5 / 10; justify-self: start; width: 100%; max-width: 480px; }
 
   /* ── identity ───────────────────────────────────────────────────────── */
@@ -188,7 +189,7 @@
   .r7 { font-family: var(--text); font-weight: 400; font-size: 13px; }
   .r8 { font-family: var(--text); font-weight: 600; font-size: 11px; letter-spacing: 0.127em; text-transform: uppercase; }
 
-  .poster { padding-block: clamp(32px, 4vw, 64px) var(--block); border-top: 1px solid var(--hairline); }
+  .poster { padding-block: var(--block); border-top: 1px solid var(--hairline); }
   .poster .side { display: flex; justify-content: space-between; flex-direction: column; gap: 16px; }
   .poster .side .brand { font-family: var(--notch); font-weight: 700; font-size: 22px; color: var(--orange); }
   .poster .side .meta, .poster-foot span { font-size: 14px; color: var(--muted); }
@@ -243,7 +244,6 @@
   .screens.light-set { padding: var(--gutter); background: var(--cream); }
   .screens.light-set figcaption { color: #5d5a53; }
   .screens.light-set figure { flex-basis: calc(2 * var(--cw) + var(--gutter)); }
-  .screens-head + .screens { margin-top: -20px; }
   .phone { grid-column: 1 / -1; }
   .phone img { width: 100%; height: auto; }
 
@@ -329,7 +329,6 @@
 <main id="main">
 <header class="hero grid" id="top">
   <div class="side">
-    <img class="wordmark" src="brand/logo-white.svg" alt="movo">
     <p class="tag">The AI that knows <em>how you travel.</em></p>
   </div>
   <div class="main">
@@ -392,10 +391,12 @@
       <a class="lockup light" href="brand/logo-gray.svg" download="movo-logo-dark.svg"><img src="brand/logo-gray.svg" width="166" height="42" alt="movo logo, dark"><span>Dark · SVG</span></a>
       <a class="lockup" href="brand/logo-white.svg" download="movo-logo-white.svg"><img src="brand/logo-white.svg" width="166" height="42" alt="movo logo, white"><span>White · SVG</span></a>
     </div>
+    <div class="group">
     <p class="kicker">Mark and Logo Sketches</p>
-    <div class="sketches" style="margin-top:-16px">
+    <div class="sketches">
       <img class="marks" src="brand/sketches-marks.svg" width="981" height="676" loading="lazy" alt="A grid of thirty mark sketches: pins, arrows, luggage, mountains, stylized m shapes.">
       <img class="words" src="brand/sketches-words.svg" width="338" height="676" loading="lazy" alt="Ten hand-lettered movo wordmark sketches.">
+    </div>
     </div>
   </div>
 </section>
@@ -410,8 +411,9 @@
       <div class="font font--headline"><p class="n">02</p><p class="name"><b>Headline</b><span>/ expressive moments</span></p><div class="sample"><p>abcdefghijklmnopqrstuvwxyz</p><p>0123456789 ?!&amp;@$€→</p></div><code>font-family: "Stack Sans Headline"</code></div>
       <div class="font font--text"><p class="n">03</p><p class="name"><b>Text</b><span>/ reading &amp; UI copy</span></p><div class="sample"><p>abcdefghijklmnopqrstuvwxyz</p><p>0123456789 ?!&amp;@$€→</p></div><code>font-family: "Stack Sans Text"</code></div>
     </div>
+    <div class="group">
     <p class="sub">Scale</p>
-    <ul class="ramp" style="margin-top:-20px">
+    <ul class="ramp">
       <li><span class="n">01</span><span class="s r1">Numeral XL</span><code>Notch 700 · 88/88 · -2px</code></li>
       <li><span class="n">02</span><span class="s r2">Display</span><code>Notch 700 · 40/44</code></li>
       <li><span class="n">03</span><span class="s r3">Title 1</span><code>Notch 700 · 28/34 · -0.5px</code></li>
@@ -421,7 +423,8 @@
       <li><span class="n">07</span><span class="s r7">Caption</span><code>Text 400 · 13/18</code></li>
       <li><span class="n">08</span><span class="s r8">Overline</span><code>Text 600 · 11/16 · 1.4px · caps</code></li>
     </ul>
-    <div class="icons main" style="grid-column:1/-1; padding:0">
+    </div>
+    <div class="icons group">
       <p class="sub">Iconography</p>
       <p class="sub quiet">Location</p>
       <img class="location" src="brand/icons-location.svg" width="1642" height="107" loading="lazy" alt="Eleven landmark icons: Eiffel Tower, Arc de Triomphe, Big Ben, Golden Gate, Tower Bridge, crest, flag, Empire State Building, pagoda, Statue of Liberty, church.">
@@ -460,13 +463,15 @@
   <div class="side sticky"><p class="num">05</p><h2 id="h-imagery">Imagery</h2><p>Centered, symmetrical, saturated. People face the camera, colors match the brand, and every frame could be a postcard.</p></div>
   <div class="main">
     <div class="gallery" id="gallery"></div>
+    <div class="group">
     <p class="sub">In the world</p>
-    <div class="world" style="margin-top:-20px">
+    <div class="world">
       <figure class="w-6-2"><img src="brand/billboard-cardigan.jpg" width="1920" height="2160" loading="lazy" decoding="async" alt="A pink movo billboard reading Your Smart Travel Companion inside a wood-panelled terminal, and a person wearing an orange movo cardigan."><figcaption>Out-of-home and apparel</figcaption></figure>
       <figure class="w-3-1 contain"><img src="brand/suitcase.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="An orange hard-shell suitcase with the movo mark on a cream background."><figcaption>Luggage</figcaption></figure>
       <figure class="w-3-1"><img src="brand/airport.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="A movo poster on an airport display: Your smart travel companion."><figcaption>Airport display</figcaption></figure>
       <figure class="w-6-1"><img src="brand/merch.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="movo merchandise: an orange tote, a notebook, a black packing cube, a beanie and luggage tags."><figcaption>Merchandise</figcaption></figure>
       <figure class="w-3-1"><img src="brand/instagram.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="Three movo Instagram posts, each a travel portrait above a colored block with the movo logo."><figcaption>Social</figcaption></figure>
+    </div>
     </div>
   </div>
 </section>
@@ -482,10 +487,10 @@
         <a class="btn btn--ghost" href="brand/movo-app-icon.svg" download="movo-app-icon.svg">Download icon · SVG</a>
       </div>
     </div>
-    <div class="screens-head"><p class="sub">Onboarding · dark</p><span style="font-size:13px;color:var(--muted)">8 screens · scroll sideways</span></div>
-    <div class="screens" id="screens-dark"></div>
-    <div class="screens-head"><p class="sub">Planning and the trip · light</p><span style="font-size:13px;color:var(--muted)">11 screens</span></div>
-    <div class="screens light-set" id="screens-light"></div>
+    <div class="group"><div class="screens-head"><p class="sub">Onboarding · dark</p><span style="font-size:13px;color:var(--muted)">8 screens · scroll sideways</span></div>
+    <div class="screens" id="screens-dark"></div></div>
+    <div class="group"><div class="screens-head"><p class="sub">Planning and the trip · light</p><span style="font-size:13px;color:var(--muted)">11 screens</span></div>
+    <div class="screens light-set" id="screens-light"></div></div>
     <figure class="phone"><img src="brand/phone-hand.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="A hand holds a phone showing the movo splash screen with the color stripes."></figure>
   </div>
 </section>
