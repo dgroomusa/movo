@@ -39,7 +39,7 @@
     --step: calc(var(--cw) + var(--gutter));
     --line: rgba(253, 253, 251, 0.035);
     --nav-h: 56px;
-    --block: clamp(40px, 4.5vw, 72px);   /* one vertical module: section padding and the gap between groups */
+    --block: clamp(48px, 6vw, 104px);   /* one vertical module: section padding and the gap between groups */
   }
   @font-face {
     font-family: "Stack Sans Notch Fallback";
@@ -48,7 +48,7 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) - 1px); }   /* a section lands with its hairline under the nav border: one line, not two */
   body {
     background-color: var(--ink); color: var(--text-2);
     font-family: var(--text); font-size: 16px; line-height: 1.5;
