@@ -298,8 +298,8 @@
   footer .side { padding: 0; }
   footer .right { grid-column: 4 / -1; display: flex; justify-content: space-between; gap: 16px; }
 
-  /* ── back to top: bottom-left, with a scroll-progress ring ───────────── */
-  .totop { position: fixed; left: 20px; bottom: 20px; z-index: 9; width: 52px; height: 52px; border-radius: 50%; border: 0; padding: 0; background: rgba(10, 10, 10, 0.7); backdrop-filter: blur(8px); cursor: pointer; display: grid; place-items: center; opacity: 0; transform: translateY(12px); transition: opacity 200ms, transform 200ms; }
+  /* ── back to top: bottom-right, with a scroll-progress ring ───────────── */
+  .totop { position: fixed; right: 20px; bottom: 20px; z-index: 9; width: 52px; height: 52px; border-radius: 50%; border: 0; padding: 0; background: rgba(10, 10, 10, 0.7); backdrop-filter: blur(8px); cursor: pointer; display: grid; place-items: center; opacity: 0; transform: translateY(12px); transition: opacity 200ms, transform 200ms; }
   .totop.show { opacity: 1; transform: none; }
   .totop svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
   .totop circle { fill: none; stroke-width: 2.5; }
