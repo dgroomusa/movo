@@ -239,6 +239,20 @@
   .flip .frame { padding: 56px var(--pad); }
   .flip video { width: min(88vw, calc((100vh - 140px) * 16 / 9)); aspect-ratio: 16 / 9; background: var(--ink); display: block; }
 
+  /* ── dot posters: the animated divider ─────────────────────────────── */
+  .posters { padding-block: 0; border-top: 1px solid var(--hairline); }
+  .posters .wall { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: var(--gutter); padding-block: var(--gutter); }
+  .poster-tile { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--p-bg, #2d2c28); transition: background 900ms cubic-bezier(.4, 0, .2, 1); }
+  .poster-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,.07), transparent 40%, rgba(0,0,0,.08)); pointer-events: none; }
+  .poster-tile .dots { position: absolute; inset: 9%; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); gap: 6%; }
+  .poster-tile .dots i { display: block; border-radius: 50%; background: var(--p-dot, #fe6c30); transform: scale(0); transition: transform 600ms cubic-bezier(.34, 1.4, .64, 1), background 900ms cubic-bezier(.4, 0, .2, 1); }
+  .poster-tile .dots i.on { transform: scale(1); }
+  .poster-tile .mini { position: absolute; left: 9%; bottom: 7%; display: grid; grid-template-columns: repeat(3, 4px); gap: 2px; }
+  .poster-tile .mini i { width: 4px; height: 4px; border-radius: 50%; background: var(--p-dot, #fe6c30); opacity: 0; transition: opacity 400ms; }
+  .poster-tile .mini i.on { opacity: 1; }
+  .poster-tile .n { position: absolute; right: 9%; bottom: 7%; font: 600 10px/1 var(--text); letter-spacing: .08em; color: var(--p-dot, #fe6c30); opacity: .8; }
+  @media (prefers-reduced-motion: reduce) { .poster-tile, .poster-tile .dots i, .poster-tile .mini i { transition: none; } }
+
   /* ── examples ───────────────────────────────────────────────────────── */
   .main.examples { row-gap: var(--gutter); }
   .examples figure { grid-column: 1 / -1; position: relative; overflow: hidden; }
@@ -540,6 +554,11 @@
   </div>
 </section>
 
+<!-- ── Dot posters divider ───────────────────────────────────────────── -->
+<section class="posters grid" aria-label="Pattern: dots in the movo palette">
+  <div class="wall" id="dot-wall"></div>
+</section>
+
 <!-- ── Examples ───────────────────────────────────────────────────────── -->
 <section class="section grid" id="examples" aria-labelledby="h-examples">
   <div class="side sticky"><p class="num">07</p><h2 id="h-examples">Examples</h2><p>The brand out in the world: out-of-home, apparel, luggage, social and airport displays.</p></div>
@@ -663,6 +682,52 @@
   const screens = (set, names) => names.map((n, i) => `<figure><img src="brand/screen-${set}-${String(i+1).padStart(2,'0')}.png" width="379" height="820" loading="lazy" decoding="async" alt="${n}"></figure>`).join('');
   document.getElementById('screens-dark').innerHTML = screens('dark', dark);
   document.getElementById('screens-light').innerHTML = screens('light', light);
+  // Dot posters: twelve tiles (four on phones), each a poster in a palette pair with a count of dots.
+  // Every beat a wave runs across the wall: new pair, new count, dots popping in or out.
+  (() => {
+    const wall = document.getElementById('dot-wall');
+    const pairs = [
+      ['#fe6c30','#2e3524'],['#e8ab46','#2d2c28'],['#e4737b','#2d2c28'],['#67a397','#f6f4ef'],
+      ['#f6f4ef','#3e7a67'],['#2d2c28','#fe6c30'],['#fff1b4','#e4737b'],['#2e3524','#accab2'],
+      ['#accab2','#2e3524'],['#f49ca0','#fe6c30'],['#cdba4e','#2d2c28'],['#3e7a67','#fff1b4'],
+      ['#fe6c30','#f6f4ef'],['#2d2c28','#f49ca0'],['#e8ab46','#f6f4ef'],['#f6f4ef','#fe6c30']
+    ];
+    const cols = () => (matchMedia('(max-width: 820px)').matches ? 4 : 12);
+    let tiles = [];
+    const build = () => {
+      wall.innerHTML = ''; tiles = [];
+      for (let i = 0; i < cols(); i++) {
+        const t = document.createElement('div'); t.className = 'poster-tile';
+        t.innerHTML = '<div class="dots">' + '<i></i>'.repeat(12) + '</div><div class="mini">' + '<i></i>'.repeat(12) + '</div><span class="n"></span>';
+        wall.appendChild(t); tiles.push(t);
+      }
+      tiles.forEach((t, i) => paint(t, i + 1, pairs[i % pairs.length]));
+    };
+    const paint = (t, n, [bg, dot]) => {
+      t.style.setProperty('--p-bg', bg); t.style.setProperty('--p-dot', dot);
+      t.querySelectorAll('.dots i').forEach((d, k) => d.classList.toggle('on', k < n));
+      t.querySelectorAll('.mini i').forEach((d, k) => d.classList.toggle('on', k < n));
+      t.querySelector('.n').textContent = String(n).padStart(2, '0');
+    };
+    let beat = 0;
+    const step = () => {
+      beat++;
+      tiles.forEach((t, i) => {
+        const n = ((i + beat) % 12) + 1;
+        const pair = pairs[(i * 5 + beat * 3) % pairs.length];
+        setTimeout(() => paint(t, n, pair), i * 70);
+      });
+    };
+    build();
+    let timer = null;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !timer && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(step, 2200);
+      if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
+    });
+    io.observe(wall);
+    let last = cols(); window.addEventListener('resize', () => { if (cols() !== last) { last = cols(); build(); } });
+  })();
+
   document.querySelectorAll('.scroll-ctl').forEach(ctl => {
     const row = document.getElementById(ctl.dataset.for), prev = ctl.querySelector('.prev'), next = ctl.querySelector('.next');
     const step = () => row.querySelector('figure').getBoundingClientRect().width + 16;
