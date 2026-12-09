@@ -254,9 +254,14 @@
   .app-icon-row .icon { width: 120px; height: 120px; }
   .screens-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
   .screens { display: flex; gap: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: rgba(253, 253, 251, 0.2) transparent; }
-  .screens figure { flex: 0 0 calc(3 * var(--cw) + 2 * var(--gutter)); scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; }
+  .screens figure { flex: 0 0 calc(3 * var(--cw) + 2 * var(--gutter)); scroll-snap-align: start; display: flex; flex-direction: column; gap: 20px; }
   .screens img { width: 100%; height: auto; }
   .screens figcaption { font-size: 13px; color: var(--muted); }
+  .scroll-ctl { display: flex; justify-content: flex-end; gap: 8px; }
+  .scroll-ctl button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(253, 253, 251, 0.08); color: var(--on); cursor: pointer; display: grid; place-items: center; transition: background 120ms; }
+  .scroll-ctl button:hover { background: rgba(253, 253, 251, 0.16); }
+  .scroll-ctl button:disabled { opacity: 0.3; cursor: default; }
+  .scroll-ctl svg { width: 16px; height: 16px; }
   .phone { grid-column: 1 / -1; }
   .phone img { width: 100%; height: auto; }
   .phone img { width: 100%; height: auto; }
@@ -567,10 +572,14 @@
       </div>
     </div>
     </div>
-    <div class="group"><div class="screens-head"><p class="sub">Onboarding · dark</p><span style="font-size:13px;color:var(--muted)">8 screens · scroll sideways</span></div>
-    <div class="screens" id="screens-dark"></div></div>
+    <div class="group"><div class="screens-head"><p class="sub">Onboarding · dark</p><span style="font-size:13px;color:var(--muted)">8 screens</span></div>
+    <div class="screens" id="screens-dark"></div>
+    <div class="scroll-ctl" data-for="screens-dark"><button type="button" class="prev" aria-label="Previous screens"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 3l-6 6 6 6"/></svg></button><button type="button" class="next" aria-label="Next screens"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3l6 6-6 6"/></svg></button></div>
+    </div>
     <div class="group"><div class="screens-head"><p class="sub">Planning and the trip · light</p><span style="font-size:13px;color:var(--muted)">11 screens</span></div>
-    <div class="screens" id="screens-light"></div></div>
+    <div class="screens" id="screens-light"></div>
+    <div class="scroll-ctl" data-for="screens-light"><button type="button" class="prev" aria-label="Previous screens"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 3l-6 6 6 6"/></svg></button><button type="button" class="next" aria-label="Next screens"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3l6 6-6 6"/></svg></button></div>
+    </div>
   </div>
 </section>
 
@@ -655,6 +664,14 @@
   const screens = (set, names) => names.map((n, i) => `<figure><img src="brand/screen-${set}-${String(i+1).padStart(2,'0')}.png" width="379" height="820" loading="lazy" decoding="async" alt="${n}"><figcaption>${n}</figcaption></figure>`).join('');
   document.getElementById('screens-dark').innerHTML = screens('dark', dark);
   document.getElementById('screens-light').innerHTML = screens('light', light);
+  document.querySelectorAll('.scroll-ctl').forEach(ctl => {
+    const row = document.getElementById(ctl.dataset.for), prev = ctl.querySelector('.prev'), next = ctl.querySelector('.next');
+    const step = () => row.querySelector('figure').getBoundingClientRect().width + 16;
+    const update = () => { prev.disabled = row.scrollLeft <= 2; next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 2; };
+    prev.addEventListener('click', () => row.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => row.scrollBy({ left: step(), behavior: 'smooth' }));
+    row.addEventListener('scroll', update, { passive: true }); window.addEventListener('resize', update); update();
+  });
 
   const links = [...document.querySelectorAll('.nav a[href^="#"]')].filter(a => a.getAttribute('href') !== '#top');
   const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
