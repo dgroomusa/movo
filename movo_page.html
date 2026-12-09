@@ -135,7 +135,7 @@
   .statement h1 { font-family: var(--notch); font-weight: 700; color: var(--on); font-size: clamp(44px, 7.4vw, 140px); line-height: 1.0; letter-spacing: -0.033em; text-wrap: balance; }
   .statement .lead { font-family: var(--notch); font-weight: 600; color: var(--on); font-size: clamp(19px, 1.5vw, 26px); line-height: 1.25; letter-spacing: -0.005em; grid-column: span 6; }
   .statement .row { display: flex; flex-wrap: wrap; gap: 12px; }
-  .statement .row .btn--ghost { color: var(--ink); box-shadow: inset 0 0 0 1px rgba(10, 10, 10, 0.5); }
+  .statement .row .btn--ghost { color: var(--ink); box-shadow: inset 0 0 0 1px rgba(10, 10, 10, 0.5); cursor: pointer; font: inherit; font-family: var(--notch); font-weight: 600; font-size: 15px; }
   .statement .row .btn--ghost:hover { background: rgba(10, 10, 10, 0.08); }
 
   /* ── foundation ─────────────────────────────────────────────────────── */
@@ -235,6 +235,10 @@
   .lightbox .prev { left: 16px; } .lightbox .next { right: 16px; }
   .lightbox .close { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(253, 253, 251, 0.08); color: var(--on); cursor: pointer; display: grid; place-items: center; }
   .lightbox svg { width: 18px; height: 18px; }
+
+  /* ── flip video ─────────────────────────────────────────────────────── */
+  .flip .frame { padding: 56px var(--pad); }
+  .flip video { width: min(88vw, calc((100vh - 140px) * 16 / 9)); aspect-ratio: 16 / 9; background: var(--ink); display: block; }
 
   /* ── examples ───────────────────────────────────────────────────────── */
   .examples figure { grid-column: 1 / -1; position: relative; overflow: hidden; background: var(--card); }
@@ -351,7 +355,7 @@
   <div class="main">
     <h1>Say hi to—movo</h1>
     <p class="lead">An AI-powered travel platform that learns your preferences and automatically creates personalized trips, adjusts itineraries instantly, and handles bookings, recommendations, and travel disruptions.</p>
-    <div class="row"><a class="btn btn--ink" href="movo-prototype.html">Try the prototype</a><a class="btn btn--ghost" href="#foundation">Read the brand</a></div>
+    <div class="row"><a class="btn btn--ink" href="movo-prototype.html">Try the prototype</a><button class="btn btn--ghost" type="button" id="play-flip">Watch the brand flip</button></div>
   </div>
 </section>
 
@@ -587,6 +591,13 @@
     <p class="cap"><span></span><b></b></p>
   </div>
 </dialog>
+<dialog class="lightbox flip" id="flip" aria-label="The brand, slide by slide">
+  <div class="frame">
+    <video src="brand/movo-slides-flip.mp4" poster="brand/movo-slides-flip-poster.jpg" muted loop playsinline preload="none"></video>
+    <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+    <p class="cap"><span>The whole brand, one slide a second. Esc to close.</span><b>34 slides</b></p>
+  </div>
+</dialog>
 <footer class="grid"><div class="side">movo</div><div class="right"><span>the AI that knows how you travel</span><span>© 2026 · movo.travel</span></div></footer>
 
 <script>
@@ -630,6 +641,14 @@
   lb.querySelector('.close').addEventListener('click', () => lb.close());
   lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('frame')) lb.close(); });
   lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
+
+  // Brand flip: the Figma prototype loop as a video in a pop-up.
+  const flip = document.getElementById('flip'), vid = flip.querySelector('video');
+  document.getElementById('play-flip').addEventListener('click', () => { flip.showModal(); vid.currentTime = 0; vid.play(); });
+  const stopFlip = () => { vid.pause(); };
+  flip.querySelector('.close').addEventListener('click', () => flip.close());
+  flip.addEventListener('click', e => { if (e.target === flip || e.target.classList.contains('frame')) flip.close(); });
+  flip.addEventListener('close', stopFlip);
 
   const dark = ['Splash','Splash, color stripes','Color stripes','Welcome','Taste check: live music','Taste check: slow mornings','Taste check: street markets','What do you chase?'];
   const light = ['When are you going?','Where to?','What’s the budget?','Copenhagen, on your terms','For you','Designing your Copenhagen','Review & book','Day-by-day: Copenhagen','Profile','Chat with movo','Day-by-day: Heber Valley'];
