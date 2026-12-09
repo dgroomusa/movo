@@ -289,7 +289,7 @@
   .flow img { width: 100%; min-width: 900px; height: auto; }
 
   /* ── end ────────────────────────────────────────────────────────────── */
-  .end { padding-block: clamp(64px, 10vw, 160px); align-items: center; }
+  .end { padding-block: clamp(48px, 7vw, 120px); align-items: center; }   /* same padding as the statement; height matched to it by script */
   .end .side .label { font-family: var(--notch); font-weight: 600; color: var(--ink); font-size: 18px; }
   .end p.big { font-family: var(--notch); font-weight: 700; color: var(--on); font-size: clamp(40px, 4.6vw, 88px); line-height: 1; letter-spacing: -0.02em; }
   .end .row { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -816,6 +816,10 @@
       window.dispatchEvent(new Event('resize'));
     }));
   });
+
+  // The closing orange band takes the opening one's height.
+  const matchBands = () => { document.querySelector('.end').style.minHeight = document.querySelector('.statement').offsetHeight + 'px'; };
+  matchBands(); window.addEventListener('resize', matchBands); document.fonts && document.fonts.ready.then(matchBands);
 
   document.querySelectorAll('.scroll-ctl').forEach(ctl => {
     const row = document.getElementById(ctl.dataset.for), prev = ctl.querySelector('.prev'), next = ctl.querySelector('.next');
