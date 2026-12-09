@@ -38,7 +38,6 @@
     --cw: calc((100% - 2 * var(--pad) - (var(--cols) - 1) * var(--gutter)) / var(--cols));
     --step: calc(var(--cw) + var(--gutter));
     --line: rgba(253, 253, 251, 0.035);
-    --line-strong: rgba(253, 253, 251, 0.035);
     --nav-h: 56px;
     --block: clamp(56px, 7vw, 120px);
   }
@@ -57,15 +56,16 @@
   }
   /* the grid lines, drawn with backgrounds so they stay exactly on the layout columns */
   .ruled {
+    --bg: var(--ink);
     background-image:
-      linear-gradient(to right, var(--line-strong) 0 1px, transparent 1px),
-      linear-gradient(to right, var(--line) 0 1px, transparent 1px),
-      linear-gradient(to right, var(--line-strong) 0 1px, transparent 1px);
-    background-size: calc(3 * var(--step)) 100%, var(--step) 100%, 1px 100%;
-    background-position: var(--pad) 0, var(--pad) 0, calc(100% - var(--pad)) 0;
-    background-repeat: repeat-x, repeat-x, no-repeat;
+      linear-gradient(var(--bg), var(--bg)),                                   /* masks the pattern beyond the right margin */
+      linear-gradient(to right, var(--line) 0 1px, transparent 1px),          /* the margin line */
+      linear-gradient(to right, var(--line) 0 1px, transparent 1px);          /* one line per column */
+    background-size: calc(var(--pad) - 1px) 100%, 1px 100%, var(--step) 100%;
+    background-position: right 0 top 0, calc(100% - var(--pad)) 0, var(--pad) 0;
+    background-repeat: no-repeat, no-repeat, repeat-x;
   }
-  .ruled--orange { --line: rgba(10, 10, 10, 0.045); --line-strong: rgba(10, 10, 10, 0.045); background-color: var(--orange); }
+  .ruled--orange { --line: rgba(10, 10, 10, 0.045); --bg: var(--orange); background-color: var(--orange); }
 
   img, svg { display: block; max-width: 100%; }
   ul { list-style: none; }
@@ -274,7 +274,6 @@
   /* ── responsive ─────────────────────────────────────────────────────── */
   @media (max-width: 820px) {
     :root { --cols: 4; }
-    .ruled { background-size: var(--step) 100%, var(--step) 100%, 1px 100%; }
     .side, .main, .nav .mark, .nav ul, footer .right { grid-column: 1 / -1; }
     .side.sticky { position: static; }
     .side { margin-bottom: 28px; }
