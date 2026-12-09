@@ -763,7 +763,7 @@
         const u = x / W;
         const dx = x + bw / 2 - mouse.x, dy = Math.max(0, Math.abs(H / 2 - mouse.y) - H / 2);
         const dist = Math.sqrt(dx * dx + dy * dy); const k = dist < reach ? 1 - dist / reach : 0; const e = k * k * (3 - 2 * k);
-        const shift = e * Math.sign(dx || 1) * gap * 0.3;               // a gentle part around the pointer
+        const shift = 0;                                                  // no parting: the bands only reach for the pointer
         // top band: hangs down
         const a = Math.sin(u * 9 + t * 0.45) + Math.sin(u * 3.1 - t * 0.27) + Math.sin(u * 17 + t * 0.9) * 0.4;
         let top = H * (0.16 + 0.34 * ((a + 2.4) / 4.8));
