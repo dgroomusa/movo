@@ -224,12 +224,13 @@
   .g-6 { grid-column: span 6; grid-row: span 2; }
   .g-6.tall { grid-row: span 3; } .g-3.tall { grid-row: span 3; }
 
-  .world { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; gap: var(--gutter); grid-auto-rows: clamp(140px, 13vw, 240px); grid-auto-flow: dense; }
-  .world figure { position: relative; overflow: hidden; background: var(--card); }
-  .world img { width: 100%; height: 100%; object-fit: cover; }
-  .world figure.contain { background: #f4f4f2; } .world figure.contain img { object-fit: contain; }
-  .world figcaption { position: absolute; left: 12px; bottom: 10px; padding: 4px 8px; font-size: 12px; color: var(--on); background: rgba(10, 10, 10, 0.55); border-radius: 4px; }
-  .w-6-2 { grid-column: span 6; grid-row: span 2; } .w-3-1 { grid-column: span 3; grid-row: span 1; } .w-6-1 { grid-column: span 6; grid-row: span 1; } .w-3-2 { grid-column: span 3; grid-row: span 2; }
+
+  /* ── examples ───────────────────────────────────────────────────────── */
+  .examples figure { grid-column: 1 / -1; position: relative; overflow: hidden; background: var(--card); }
+  .examples img { width: 100%; height: auto; }
+  .examples figure.contain { background: #f4f4f2; }
+  .examples figure.contain img { aspect-ratio: 16 / 9; object-fit: contain; }
+  .examples figcaption { position: absolute; left: 12px; bottom: 10px; padding: 4px 8px; font-size: 12px; color: var(--on); background: rgba(10, 10, 10, 0.55); border-radius: 4px; }
 
   /* ── app ────────────────────────────────────────────────────────────── */
   .app-icon-row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: var(--gutter); row-gap: 24px; align-items: center; }
@@ -294,8 +295,6 @@
     .gallery { grid-auto-rows: 36vw; }
     .g-3 { grid-column: span 2; grid-row: span 1; } .g-6 { grid-column: span 4; grid-row: span 1; }
     .g-6.tall, .g-3.tall { grid-row: span 1; }
-    .world { grid-auto-rows: 44vw; }
-    .w-6-2, .w-6-1 { grid-column: span 4; grid-row: span 1; } .w-3-1, .w-3-2 { grid-column: span 2; grid-row: span 1; }
     .app-icon-row .construction { grid-column: 1 / -1; } .app-icon-row .icons-dl { grid-column: 1 / -1; }
     .screens figure { flex-basis: calc(2 * var(--cw) + var(--gutter)); }
     .research { grid-template-columns: 1fr; }
@@ -320,6 +319,7 @@
     <li><a href="#type">Type</a></li>
     <li><a href="#color">Color</a></li>
     <li><a href="#imagery">Imagery</a></li>
+    <li><a href="#examples">Examples</a></li>
     <li><a href="#app">App</a></li>
     <li><a href="#process">Process</a></li>
     <li class="cta"><a href="movo-prototype.html">Prototype</a></li>
@@ -465,22 +465,24 @@
   <div class="side sticky"><p class="num">05</p><h2 id="h-imagery">Imagery</h2><p>Centered, symmetrical, saturated. People face the camera, colors match the brand, and every frame could be a postcard.</p></div>
   <div class="main">
     <div class="gallery" id="gallery"></div>
-    <div class="group">
-    <p class="sub">In the world</p>
-    <div class="world">
-      <figure class="w-6-2"><img src="brand/billboard-cardigan.jpg" width="1920" height="2160" loading="lazy" decoding="async" alt="A pink movo billboard reading Your Smart Travel Companion inside a wood-panelled terminal, and a person wearing an orange movo cardigan."><figcaption>Out-of-home and apparel</figcaption></figure>
-      <figure class="w-3-1 contain"><img src="brand/suitcase.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="An orange hard-shell suitcase with the movo mark on a cream background."><figcaption>Luggage</figcaption></figure>
-      <figure class="w-3-1"><img src="brand/airport.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="A movo poster on an airport display: Your smart travel companion."><figcaption>Airport display</figcaption></figure>
-      <figure class="w-6-1"><img src="brand/merch.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="movo merchandise: an orange tote, a notebook, a black packing cube, a beanie and luggage tags."><figcaption>Merchandise</figcaption></figure>
-      <figure class="w-3-1"><img src="brand/instagram.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="Three movo Instagram posts, each a travel portrait above a colored block with the movo logo."><figcaption>Social</figcaption></figure>
-    </div>
-    </div>
+  </div>
+</section>
+
+<!-- ── Examples ───────────────────────────────────────────────────────── -->
+<section class="section grid" id="examples" aria-labelledby="h-examples">
+  <div class="side sticky"><p class="num">06</p><h2 id="h-examples">Examples</h2><p>The brand out in the world: out-of-home, apparel, luggage, social and airport displays.</p></div>
+  <div class="main examples">
+      <figure class="example"><img src="brand/billboard-cardigan.jpg" width="1920" height="2160" loading="lazy" decoding="async" alt="A pink movo billboard reading Your Smart Travel Companion inside a wood-panelled terminal, and a person wearing an orange movo cardigan."><figcaption>Out-of-home and apparel</figcaption></figure>
+      <figure class="example contain"><img src="brand/suitcase.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="An orange hard-shell suitcase with the movo mark on a cream background."><figcaption>Luggage</figcaption></figure>
+      <figure class="example"><img src="brand/airport.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="A movo poster on an airport display: Your smart travel companion."><figcaption>Airport display</figcaption></figure>
+      <figure class="example"><img src="brand/merch.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="movo merchandise: an orange tote, a notebook, a black packing cube, a beanie and luggage tags."><figcaption>Merchandise</figcaption></figure>
+      <figure class="example"><img src="brand/instagram.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="Three movo Instagram posts, each a travel portrait above a colored block with the movo logo."><figcaption>Social</figcaption></figure>
   </div>
 </section>
 
 <!-- ── App ────────────────────────────────────────────────────────────── -->
 <section class="section grid" id="app" aria-labelledby="h-app">
-  <div class="side sticky"><p class="num">06</p><h2 id="h-app">The app</h2><p>The brand in use. Onboarding in dark, planning and the trip itself in light.</p><p style="margin-top:20px"><a class="btn" href="movo-prototype.html">Open the prototype</a></p></div>
+  <div class="side sticky"><p class="num">07</p><h2 id="h-app">The app</h2><p>The brand in use. Onboarding in dark, planning and the trip itself in light.</p><p style="margin-top:20px"><a class="btn" href="movo-prototype.html">Open the prototype</a></p></div>
   <div class="main">
     <div class="app-icon-row">
       <img class="construction" src="brand/appicon-construction.svg" width="675" height="675" loading="lazy" alt="App icon construction grid with the movo arrow mark inside concentric circles.">
@@ -499,7 +501,7 @@
 
 <!-- ── Process ────────────────────────────────────────────────────────── -->
 <section class="section grid" id="process" aria-labelledby="h-process">
-  <div class="side sticky"><p class="num">07</p><h2 id="h-process">Process</h2><p>Research summary, audiences, competitors and the app flow. For the team, not the pitch.</p></div>
+  <div class="side sticky"><p class="num">08</p><h2 id="h-process">Process</h2><p>Research summary, audiences, competitors and the app flow. For the team, not the pitch.</p></div>
   <div class="main">
     <details class="process">
       <summary><div><p class="sub">Research and flow</p><p>Open to read the summary and see the app flow.</p></div><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5l5 5 5-5"/></svg></span></summary>
@@ -554,7 +556,7 @@
 </section>
 
 <section class="end grid ruled ruled--orange">
-  <div class="side"><p class="num" style="color:rgba(10,10,10,.6)">08</p><p class="label">Thank you</p></div>
+  <div class="side"><p class="num" style="color:rgba(10,10,10,.6)">09</p><p class="label">Thank you</p></div>
   <div class="main" style="row-gap:28px">
     <p class="big">Happy Travels.</p>
     <div class="row"><a class="btn btn--ink" href="movo-prototype.html">Try the prototype</a><a class="btn btn--ghost" href="#top">Back to top</a></div>
