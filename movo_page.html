@@ -242,7 +242,8 @@
   .screens figure { flex: 0 0 calc(3 * var(--cw) + 2 * var(--gutter)); scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; }
   .screens img { width: 100%; height: auto; }
   .screens figcaption { font-size: 13px; color: var(--muted); }
-  .phone { grid-column: 1 / -1; background: var(--ink); }
+  .phone { grid-column: 1 / 7; background: var(--ink); }
+  .phone img { width: 100%; height: auto; }
   .phone img { width: 100%; height: auto; }
 
   /* ── process ────────────────────────────────────────────────────────── */
@@ -253,10 +254,10 @@
   details.process summary p { font-size: 14px; color: var(--text-2); margin-top: 4px; }
   details.process summary .chev { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1px rgba(253, 253, 251, 0.25); transition: transform 160ms; }
   details.process[open] summary .chev { transform: rotate(180deg); }
-  .research { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 40px; align-items: start; }
+  .research { margin-top: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 40px; align-items: start; }
   .research .copy { max-width: 34ch; }
   .research .col > .copy + .copy { margin-top: 40px; }
-  .flow { margin-top: clamp(32px, 4vw, 64px); overflow: hidden; background: #0f0f0e; }
+  .flow { overflow: hidden; background: #0f0f0e; }
   .flow .scroll-x { overflow-x: auto; }
   .flow img { width: 100%; min-width: 900px; height: auto; }
 
@@ -296,6 +297,7 @@
     .app-icon-row .construction { grid-column: 1 / -1; } .app-icon-row .icons-dl { grid-column: 1 / -1; }
     .screens figure { flex-basis: calc(2 * var(--cw) + var(--gutter)); }
     .research { grid-template-columns: 1fr; }
+    .phone { grid-column: 1 / -1; }
   }
   @media (max-width: 560px) {
     .lockup, .ramp-col { grid-column: 1 / -1; }
@@ -312,6 +314,7 @@
 <nav class="nav grid" aria-label="Sections">
   <a class="mark" href="#top" aria-label="movo, back to top"><img src="brand/logo-white.svg" alt=""></a>
   <ul>
+    <li><a href="#process">Process</a></li>
     <li><a href="#foundation">Foundation</a></li>
     <li><a href="#identity">Identity</a></li>
     <li><a href="#type">Type</a></li>
@@ -319,7 +322,6 @@
     <li><a href="#imagery">Imagery</a></li>
     <li><a href="#examples">Examples</a></li>
     <li><a href="#app">App</a></li>
-    <li><a href="#process">Process</a></li>
     <li class="cta"><a href="movo-prototype.html">Prototype</a></li>
   </ul>
 </nav>
@@ -345,165 +347,11 @@
   </div>
 </section>
 
-<!-- ── Foundation ─────────────────────────────────────────────────────── -->
-<section class="section grid" id="foundation" aria-labelledby="h-foundation">
-  <div class="side sticky"><p class="num">01</p><h2 id="h-foundation">Foundation</h2><p>Why movo exists, what it is for, and the archetype that shapes how it speaks.</p></div>
-  <div class="main">
-    <div class="span-3"><p class="kicker">Why does movo exist?</p><div class="copy"><p>To remove the stress of travel planning and help people experience the world in ways that feel uniquely theirs.</p></div></div>
-    <div class="span-3"><p class="kicker">Brand Mission</p><div class="copy"><p>Use AI to transform travel planning from a tedious task into an inspiring experience.</p></div></div>
-    <div class="span-3"><p class="kicker">Brand Vision</p><div class="copy"><p>A future where every journey feels personally designed.</p></div></div>
-    <div class="archetype">
-      <div class="arch-text">
-      <div><p class="kicker">Brand Voice</p><div class="copy"><ul><li>Conversational</li><li>Helpful</li><li>Insightful</li><li>Encouraging</li><li>Confident</li></ul></div></div>
-      <div class="archetype-copy copy">
-        <p class="kicker">Brand Archetype</p>
-        <div class="gap"></div>
-        <div class="block"><p class="strong">Primary: The Explorer</p><p>—</p><p>Values:</p><ul><li>Freedom</li><li>Discovery</li><li>Adventure</li></ul><p>Goal:</p><ul><li>Help people experience more of the world.</li></ul></div>
-        <div class="block"><p class="strong">Secondary: The Sage</p><p>—</p><p>Values:</p><ul><li>Knowledge</li><li>Guidance</li><li>Insight</li></ul><p>Goal:</p><ul><li>Provide trustworthy recommendations</li></ul></div>
-      </div>
-      </div>
-      <img class="archetype-wheel" src="brand/archetype-wheel.png" width="891" height="805" loading="lazy" decoding="async"
-           alt="Brand archetype wheel. Twelve archetypes ring the wheel, with example brands around the outside. movo's primary archetype, the Explorer, is highlighted in orange, and the secondary, the Sage, in gray.">
-    </div>
-  </div>
-</section>
-
-<!-- ── Identity ───────────────────────────────────────────────────────── -->
-<section class="section grid" id="identity" aria-labelledby="h-identity">
-  <div class="side sticky"><p class="num">02</p><h2 id="h-identity">Identity</h2><p>The personality, the logo and where it came from.</p></div>
-  <div class="main">
-    <div class="span-6">
-      <p class="kicker">Brand Personality</p>
-      <div class="traits">
-        <div class="trait"><span class="word">Intelligent</span><span class="note">Makes thoughtful recommendations.</span></div>
-        <div class="trait"><span class="word">Curious</span><span class="note">Encourages discovery.</span></div>
-        <div class="trait"><span class="word">Optimistic</span><span class="note">Travel should feel exciting.</span></div>
-        <div class="trait"><span class="word">Adaptable</span><span class="note">Adjusts as plans change.</span></div>
-        <div class="trait"><span class="word">Human</span><span class="note">Helpful, never robotic.</span></div>
-      </div>
-    </div>
-    <div class="span-3 logo-col">
-      <p class="kicker">Movo Logo</p>
-      <img class="construction" src="brand/logo-construction.svg" width="453" height="245" loading="lazy" alt="movo logo construction: the four letterforms built from circles, a triangle and bars inside a dashed guide box.">
-    </div>
-    <div class="lockups">
-      <a class="lockup" href="brand/logo-orange.svg" download="movo-logo-orange.svg"><img src="brand/logo-orange.svg" width="166" height="42" alt="movo logo, orange"><span>Orange · SVG</span></a>
-      <a class="lockup light" href="brand/logo-gray.svg" download="movo-logo-dark.svg"><img src="brand/logo-gray.svg" width="166" height="42" alt="movo logo, dark"><span>Dark · SVG</span></a>
-      <a class="lockup" href="brand/logo-white.svg" download="movo-logo-white.svg"><img src="brand/logo-white.svg" width="166" height="42" alt="movo logo, white"><span>White · SVG</span></a>
-    </div>
-    <div class="group">
-    <p class="kicker">Mark and Logo Sketches</p>
-    <div class="sketches">
-      <img class="marks" src="brand/sketches-marks.svg" width="981" height="676" loading="lazy" alt="A grid of thirty mark sketches: pins, arrows, luggage, mountains, stylized m shapes.">
-      <img class="words" src="brand/sketches-words.svg" width="338" height="676" loading="lazy" alt="Ten hand-lettered movo wordmark sketches.">
-    </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── Type ───────────────────────────────────────────────────────────── -->
-<section class="section grid" id="type" aria-labelledby="h-type">
-  <div class="side sticky"><p class="num">03</p><h2 id="h-type">Typography</h2><p>Stack Sans in three cuts. Notch for display and interface, Headline for expressive moments, Text for reading.</p><p class="aa" aria-hidden="true">Aa</p></div>
-  <div class="main">
-    <div class="specimen-top">
-      <p class="alphabet" aria-hidden="true">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
-      <div class="font font--notch"><p class="n">01</p><p class="name"><b>Notch</b><span>/ display &amp; interface</span></p><div class="sample"><p>abcdefghijklmnopqrstuvwxyz</p><p>0123456789 ?!&amp;@$€→</p></div><code>font-family: "Stack Sans Notch"</code></div>
-      <div class="font font--headline"><p class="n">02</p><p class="name"><b>Headline</b><span>/ expressive moments</span></p><div class="sample"><p>abcdefghijklmnopqrstuvwxyz</p><p>0123456789 ?!&amp;@$€→</p></div><code>font-family: "Stack Sans Headline"</code></div>
-      <div class="font font--text"><p class="n">03</p><p class="name"><b>Text</b><span>/ reading &amp; UI copy</span></p><div class="sample"><p>abcdefghijklmnopqrstuvwxyz</p><p>0123456789 ?!&amp;@$€→</p></div><code>font-family: "Stack Sans Text"</code></div>
-    </div>
-    <div class="group">
-    <p class="sub">Scale</p>
-    <ul class="ramp">
-      <li><span class="n">01</span><span class="s r1">Numeral XL</span><code>Notch 700 · 88/88 · -2px</code></li>
-      <li><span class="n">02</span><span class="s r2">Display</span><code>Notch 700 · 40/44</code></li>
-      <li><span class="n">03</span><span class="s r3">Title 1</span><code>Notch 700 · 28/34 · -0.5px</code></li>
-      <li><span class="n">04</span><span class="s r4">Title 2</span><code>Notch 600 · 20/26</code></li>
-      <li><span class="n">05</span><span class="s r5">Body</span><code>Text 400 · 16/24</code></li>
-      <li><span class="n">06</span><span class="s r6">Callout</span><code>Text 500 · 15/22</code></li>
-      <li><span class="n">07</span><span class="s r7">Caption</span><code>Text 400 · 13/18</code></li>
-      <li><span class="n">08</span><span class="s r8">Overline</span><code>Text 600 · 11/16 · 1.4px · caps</code></li>
-    </ul>
-    </div>
-    <div class="icons group">
-      <p class="sub">Iconography</p>
-      <p class="sub quiet">Location</p>
-      <img class="location" src="brand/icons-location.svg" width="1642" height="107" loading="lazy" alt="Eleven landmark icons: Eiffel Tower, Arc de Triomphe, Big Ben, Golden Gate, Tower Bridge, crest, flag, Empire State Building, pagoda, Statue of Liberty, church.">
-      <p class="sub quiet">Travel</p>
-      <img class="travel span-6" src="brand/icons-travel.svg" width="1045" height="142" loading="lazy" alt="Two rows of travel icons: bus, ship, bicycle, train, cable car, scooter, car, globe, luggage, passport, map, plane and more.">
-    </div>
-  </div>
-</section>
-
-<section class="poster grid" aria-label="Voice poster">
-  <div class="side"><span class="brand">movo®</span><span class="meta">Stack Sans Notch · Bold</span></div>
-  <div class="main" style="row-gap:0">
-    <p class="poster-text"><span class="o">movo——</span>the AI that<br>knows how<br><span class="o">——</span>you travel<span class="arrow">→</span></p>
-    <div class="poster-foot"><span>↳ © 2026</span><span>movo.travel</span></div>
-  </div>
-</section>
-
-<!-- ── Color ──────────────────────────────────────────────────────────── -->
-<section class="section grid" id="color" aria-labelledby="h-color">
-  <div class="side sticky"><p class="num">04</p><h2 id="h-color">Color</h2><p>Orange leads. Warm neutrals carry the page. The secondary ramps are for imagery, data and moments of play. Click a swatch to copy its hex.</p></div>
-  <div class="main">
-    <div class="palette" id="palette">
-      <div class="ramp-col" data-name="Orange" data-colors="8c3410 Orange 900|d5511b Orange 700|fe6c30 movo orange · 500|ffa377 Orange 300|ffe3d5 Orange 100"></div>
-      <div class="ramp-col" data-name="Neutral" data-colors="2d2c28 Ink · 900|413f3a Neutral 800|5d5a53 Neutral 700|7c786f Neutral 600|a09c91 Neutral 500|c5c1b6 Neutral 400|dfdbd1 Neutral 300|ece9e2 Neutral 200|f6f4ef Cream · 100|fdfdfb Paper · 0"></div>
-      <div class="ramp-col" data-name="Green" data-colors="2e3524 Green 900|3e7a67 Green 700|67a397 Green 500|accab2 Darlington · 300|e4eee3 Mint wash · 100"></div>
-      <div class="ramp-col" data-name="Amber" data-colors="7a4610 Amber 900|c2701a Amber 700|e8ab46 Beeswax · 500|f2ce8a Amber 300|fff1b4 Postcard · 100"></div>
-      <div class="ramp-col" data-name="Gold" data-colors="55490b Gold 900|847113 Gold 700|b0981e Gold 500|cdba4e Sand · 300|f1e6c0 Gold 100"></div>
-      <div class="ramp-col" data-name="Pink" data-colors="983139 Pink 900|e4737b Pink 700|f49ca0 Pink 500|ffcdd0 Pink 300|fbdcda Pink 100"></div>
-    </div>
-    <p class="color-note">Body copy on ink uses Neutral 500 and up. Ghosted display type sits at Neutral 700, the lightest that still reads at 3:1.</p>
-  </div>
-</section>
-
-<!-- ── Imagery ────────────────────────────────────────────────────────── -->
-<section class="section grid" id="imagery" aria-labelledby="h-imagery">
-  <div class="side sticky"><p class="num">05</p><h2 id="h-imagery">Imagery</h2><p>Centered, symmetrical, saturated. People face the camera, colors match the brand, and every frame could be a postcard.</p></div>
-  <div class="main">
-    <div class="gallery" id="gallery"></div>
-  </div>
-</section>
-
-<!-- ── Examples ───────────────────────────────────────────────────────── -->
-<section class="section grid" id="examples" aria-labelledby="h-examples">
-  <div class="side sticky"><p class="num">06</p><h2 id="h-examples">Examples</h2><p>The brand out in the world: out-of-home, apparel, luggage, social and airport displays.</p></div>
-  <div class="main examples">
-      <figure class="example"><img src="brand/billboard.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="A pink movo billboard reading Your Smart Travel Companion inside a wood-panelled terminal."><figcaption>Out-of-home</figcaption></figure>
-      <figure class="example"><img src="brand/cardigan.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="A person wearing an orange movo cardigan over a white tee."><figcaption>Apparel</figcaption></figure>
-      <figure class="example contain"><img src="brand/suitcase.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="An orange hard-shell suitcase with the movo mark on a cream background."><figcaption>Luggage</figcaption></figure>
-      <figure class="example"><img src="brand/airport.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="A movo poster on an airport display: Your smart travel companion."><figcaption>Airport display</figcaption></figure>
-      <figure class="example"><img src="brand/merch.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="movo merchandise: an orange tote, a notebook, a black packing cube, a beanie and luggage tags."><figcaption>Merchandise</figcaption></figure>
-      <figure class="example"><img src="brand/instagram.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="Three movo Instagram posts, each a travel portrait above a colored block with the movo logo."><figcaption>Social</figcaption></figure>
-  </div>
-</section>
-
-<!-- ── App ────────────────────────────────────────────────────────────── -->
-<section class="section grid" id="app" aria-labelledby="h-app">
-  <div class="side sticky"><p class="num">07</p><h2 id="h-app">The app</h2><p>The brand in use. Onboarding in dark, planning and the trip itself in light.</p><p style="margin-top:20px"><a class="btn" href="movo-prototype.html">Open the prototype</a></p></div>
-  <div class="main">
-    <figure class="phone"><img src="brand/phone-hand-dark.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="A hand holds a phone showing the movo splash screen with the color stripes."></figure>
-    <div class="app-icon-row">
-      <img class="construction" src="brand/appicon-construction.svg" width="675" height="675" loading="lazy" alt="App icon construction grid with the movo arrow mark inside concentric circles.">
-      <div class="icons-dl">
-        <img class="icon" src="brand/movo-app-icon.svg" width="147" height="147" alt="movo app icon: a white arrow mark on orange.">
-        <a class="btn btn--ghost" href="brand/movo-app-icon.svg" download="movo-app-icon.svg">Download icon · SVG</a>
-      </div>
-    </div>
-    <div class="group"><div class="screens-head"><p class="sub">Onboarding · dark</p><span style="font-size:13px;color:var(--muted)">8 screens · scroll sideways</span></div>
-    <div class="screens" id="screens-dark"></div></div>
-    <div class="group"><div class="screens-head"><p class="sub">Planning and the trip · light</p><span style="font-size:13px;color:var(--muted)">11 screens</span></div>
-    <div class="screens" id="screens-light"></div></div>
-  </div>
-</section>
-
 <!-- ── Process ────────────────────────────────────────────────────────── -->
 <section class="section grid" id="process" aria-labelledby="h-process">
-  <div class="side sticky"><p class="num">08</p><h2 id="h-process">Process</h2><p>Research summary, audiences, competitors and the app flow. For the team, not the pitch.</p></div>
+  <div class="side sticky"><p class="num">01</p><h2 id="h-process">Process</h2><p>Research summary, positioning, audiences and competitors. Where the brand started.</p></div>
   <div class="main">
-    <details class="process">
-      <summary><div><p class="sub">Research and flow</p><p>Open to read the summary and see the app flow.</p></div><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5l5 5 5-5"/></svg></span></summary>
+    <div class="process">
       <div class="research">
         <div class="col">
           <div class="copy">
@@ -551,8 +399,163 @@
           </div>
         </div>
       </div>
-      <figure class="flow"><div class="scroll-x"><img src="brand/flow.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Flow diagram of the movo app from splash and welcome through taste check, trip setup, proposal, booking, day-by-day plan and disruption alerts."></div></figure>
-    </details>
+    </div>
+  </div>
+</section>
+
+<!-- ── Foundation ─────────────────────────────────────────────────────── -->
+<section class="section grid" id="foundation" aria-labelledby="h-foundation">
+  <div class="side sticky"><p class="num">02</p><h2 id="h-foundation">Foundation</h2><p>Why movo exists, what it is for, and the archetype that shapes how it speaks.</p></div>
+  <div class="main">
+    <div class="span-3"><p class="kicker">Why does movo exist?</p><div class="copy"><p>To remove the stress of travel planning and help people experience the world in ways that feel uniquely theirs.</p></div></div>
+    <div class="span-3"><p class="kicker">Brand Mission</p><div class="copy"><p>Use AI to transform travel planning from a tedious task into an inspiring experience.</p></div></div>
+    <div class="span-3"><p class="kicker">Brand Vision</p><div class="copy"><p>A future where every journey feels personally designed.</p></div></div>
+    <div class="archetype">
+      <div class="arch-text">
+      <div><p class="kicker">Brand Voice</p><div class="copy"><ul><li>Conversational</li><li>Helpful</li><li>Insightful</li><li>Encouraging</li><li>Confident</li></ul></div></div>
+      <div class="archetype-copy copy">
+        <p class="kicker">Brand Archetype</p>
+        <div class="gap"></div>
+        <div class="block"><p class="strong">Primary: The Explorer</p><p>—</p><p>Values:</p><ul><li>Freedom</li><li>Discovery</li><li>Adventure</li></ul><p>Goal:</p><ul><li>Help people experience more of the world.</li></ul></div>
+        <div class="block"><p class="strong">Secondary: The Sage</p><p>—</p><p>Values:</p><ul><li>Knowledge</li><li>Guidance</li><li>Insight</li></ul><p>Goal:</p><ul><li>Provide trustworthy recommendations</li></ul></div>
+      </div>
+      </div>
+      <img class="archetype-wheel" src="brand/archetype-wheel.png" width="891" height="805" loading="lazy" decoding="async"
+           alt="Brand archetype wheel. Twelve archetypes ring the wheel, with example brands around the outside. movo's primary archetype, the Explorer, is highlighted in orange, and the secondary, the Sage, in gray.">
+    </div>
+  </div>
+</section>
+
+<!-- ── Identity ───────────────────────────────────────────────────────── -->
+<section class="section grid" id="identity" aria-labelledby="h-identity">
+  <div class="side sticky"><p class="num">03</p><h2 id="h-identity">Identity</h2><p>The personality, the logo and where it came from.</p></div>
+  <div class="main">
+    <div class="span-6">
+      <p class="kicker">Brand Personality</p>
+      <div class="traits">
+        <div class="trait"><span class="word">Intelligent</span><span class="note">Makes thoughtful recommendations.</span></div>
+        <div class="trait"><span class="word">Curious</span><span class="note">Encourages discovery.</span></div>
+        <div class="trait"><span class="word">Optimistic</span><span class="note">Travel should feel exciting.</span></div>
+        <div class="trait"><span class="word">Adaptable</span><span class="note">Adjusts as plans change.</span></div>
+        <div class="trait"><span class="word">Human</span><span class="note">Helpful, never robotic.</span></div>
+      </div>
+    </div>
+    <div class="span-3 logo-col">
+      <p class="kicker">Movo Logo</p>
+      <img class="construction" src="brand/logo-construction.svg" width="453" height="245" loading="lazy" alt="movo logo construction: the four letterforms built from circles, a triangle and bars inside a dashed guide box.">
+    </div>
+    <div class="lockups">
+      <a class="lockup" href="brand/logo-orange.svg" download="movo-logo-orange.svg"><img src="brand/logo-orange.svg" width="166" height="42" alt="movo logo, orange"><span>Orange · SVG</span></a>
+      <a class="lockup light" href="brand/logo-gray.svg" download="movo-logo-dark.svg"><img src="brand/logo-gray.svg" width="166" height="42" alt="movo logo, dark"><span>Dark · SVG</span></a>
+      <a class="lockup" href="brand/logo-white.svg" download="movo-logo-white.svg"><img src="brand/logo-white.svg" width="166" height="42" alt="movo logo, white"><span>White · SVG</span></a>
+    </div>
+    <div class="group">
+    <p class="kicker">Mark and Logo Sketches</p>
+    <div class="sketches">
+      <img class="marks" src="brand/sketches-marks.svg" width="981" height="676" loading="lazy" alt="A grid of thirty mark sketches: pins, arrows, luggage, mountains, stylized m shapes.">
+      <img class="words" src="brand/sketches-words.svg" width="338" height="676" loading="lazy" alt="Ten hand-lettered movo wordmark sketches.">
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Type ───────────────────────────────────────────────────────────── -->
+<section class="section grid" id="type" aria-labelledby="h-type">
+  <div class="side sticky"><p class="num">04</p><h2 id="h-type">Typography</h2><p>Stack Sans in three cuts. Notch for display and interface, Headline for expressive moments, Text for reading.</p><p class="aa" aria-hidden="true">Aa</p></div>
+  <div class="main">
+    <div class="specimen-top">
+      <p class="alphabet" aria-hidden="true">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+      <div class="font font--notch"><p class="n">01</p><p class="name"><b>Notch</b><span>/ display &amp; interface</span></p><div class="sample"><p>abcdefghijklmnopqrstuvwxyz</p><p>0123456789 ?!&amp;@$€→</p></div><code>font-family: "Stack Sans Notch"</code></div>
+      <div class="font font--headline"><p class="n">02</p><p class="name"><b>Headline</b><span>/ expressive moments</span></p><div class="sample"><p>abcdefghijklmnopqrstuvwxyz</p><p>0123456789 ?!&amp;@$€→</p></div><code>font-family: "Stack Sans Headline"</code></div>
+      <div class="font font--text"><p class="n">03</p><p class="name"><b>Text</b><span>/ reading &amp; UI copy</span></p><div class="sample"><p>abcdefghijklmnopqrstuvwxyz</p><p>0123456789 ?!&amp;@$€→</p></div><code>font-family: "Stack Sans Text"</code></div>
+    </div>
+    <div class="group">
+    <p class="sub">Scale</p>
+    <ul class="ramp">
+      <li><span class="n">01</span><span class="s r1">Numeral XL</span><code>Notch 700 · 88/88 · -2px</code></li>
+      <li><span class="n">02</span><span class="s r2">Display</span><code>Notch 700 · 40/44</code></li>
+      <li><span class="n">03</span><span class="s r3">Title 1</span><code>Notch 700 · 28/34 · -0.5px</code></li>
+      <li><span class="n">04</span><span class="s r4">Title 2</span><code>Notch 600 · 20/26</code></li>
+      <li><span class="n">05</span><span class="s r5">Body</span><code>Text 400 · 16/24</code></li>
+      <li><span class="n">06</span><span class="s r6">Callout</span><code>Text 500 · 15/22</code></li>
+      <li><span class="n">07</span><span class="s r7">Caption</span><code>Text 400 · 13/18</code></li>
+      <li><span class="n">08</span><span class="s r8">Overline</span><code>Text 600 · 11/16 · 1.4px · caps</code></li>
+    </ul>
+    </div>
+    <div class="icons group">
+      <p class="sub">Iconography</p>
+      <p class="sub quiet">Location</p>
+      <img class="location" src="brand/icons-location.svg" width="1642" height="107" loading="lazy" alt="Eleven landmark icons: Eiffel Tower, Arc de Triomphe, Big Ben, Golden Gate, Tower Bridge, crest, flag, Empire State Building, pagoda, Statue of Liberty, church.">
+      <p class="sub quiet">Travel</p>
+      <img class="travel span-6" src="brand/icons-travel.svg" width="1045" height="142" loading="lazy" alt="Two rows of travel icons: bus, ship, bicycle, train, cable car, scooter, car, globe, luggage, passport, map, plane and more.">
+    </div>
+  </div>
+</section>
+
+<section class="poster grid" aria-label="Voice poster">
+  <div class="side"><span class="brand">movo®</span><span class="meta">Stack Sans Notch · Bold</span></div>
+  <div class="main" style="row-gap:0">
+    <p class="poster-text"><span class="o">movo——</span>the AI that<br>knows how<br><span class="o">——</span>you travel<span class="arrow">→</span></p>
+    <div class="poster-foot"><span>↳ © 2026</span><span>movo.travel</span></div>
+  </div>
+</section>
+
+<!-- ── Color ──────────────────────────────────────────────────────────── -->
+<section class="section grid" id="color" aria-labelledby="h-color">
+  <div class="side sticky"><p class="num">05</p><h2 id="h-color">Color</h2><p>Orange leads. Warm neutrals carry the page. The secondary ramps are for imagery, data and moments of play. Click a swatch to copy its hex.</p></div>
+  <div class="main">
+    <div class="palette" id="palette">
+      <div class="ramp-col" data-name="Orange" data-colors="8c3410 Orange 900|d5511b Orange 700|fe6c30 movo orange · 500|ffa377 Orange 300|ffe3d5 Orange 100"></div>
+      <div class="ramp-col" data-name="Neutral" data-colors="2d2c28 Ink · 900|413f3a Neutral 800|5d5a53 Neutral 700|7c786f Neutral 600|a09c91 Neutral 500|c5c1b6 Neutral 400|dfdbd1 Neutral 300|ece9e2 Neutral 200|f6f4ef Cream · 100|fdfdfb Paper · 0"></div>
+      <div class="ramp-col" data-name="Green" data-colors="2e3524 Green 900|3e7a67 Green 700|67a397 Green 500|accab2 Darlington · 300|e4eee3 Mint wash · 100"></div>
+      <div class="ramp-col" data-name="Amber" data-colors="7a4610 Amber 900|c2701a Amber 700|e8ab46 Beeswax · 500|f2ce8a Amber 300|fff1b4 Postcard · 100"></div>
+      <div class="ramp-col" data-name="Gold" data-colors="55490b Gold 900|847113 Gold 700|b0981e Gold 500|cdba4e Sand · 300|f1e6c0 Gold 100"></div>
+      <div class="ramp-col" data-name="Pink" data-colors="983139 Pink 900|e4737b Pink 700|f49ca0 Pink 500|ffcdd0 Pink 300|fbdcda Pink 100"></div>
+    </div>
+    <p class="color-note">Body copy on ink uses Neutral 500 and up. Ghosted display type sits at Neutral 700, the lightest that still reads at 3:1.</p>
+  </div>
+</section>
+
+<!-- ── Imagery ────────────────────────────────────────────────────────── -->
+<section class="section grid" id="imagery" aria-labelledby="h-imagery">
+  <div class="side sticky"><p class="num">06</p><h2 id="h-imagery">Imagery</h2><p>Centered, symmetrical, saturated. People face the camera, colors match the brand, and every frame could be a postcard.</p></div>
+  <div class="main">
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<!-- ── Examples ───────────────────────────────────────────────────────── -->
+<section class="section grid" id="examples" aria-labelledby="h-examples">
+  <div class="side sticky"><p class="num">07</p><h2 id="h-examples">Examples</h2><p>The brand out in the world: out-of-home, apparel, luggage, social and airport displays.</p></div>
+  <div class="main examples">
+      <figure class="example"><img src="brand/billboard.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="A pink movo billboard reading Your Smart Travel Companion inside a wood-panelled terminal."><figcaption>Out-of-home</figcaption></figure>
+      <figure class="example"><img src="brand/cardigan.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="A person wearing an orange movo cardigan over a white tee."><figcaption>Apparel</figcaption></figure>
+      <figure class="example contain"><img src="brand/suitcase.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="An orange hard-shell suitcase with the movo mark on a cream background."><figcaption>Luggage</figcaption></figure>
+      <figure class="example"><img src="brand/airport.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="A movo poster on an airport display: Your smart travel companion."><figcaption>Airport display</figcaption></figure>
+      <figure class="example"><img src="brand/merch.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="movo merchandise: an orange tote, a notebook, a black packing cube, a beanie and luggage tags."><figcaption>Merchandise</figcaption></figure>
+      <figure class="example"><img src="brand/instagram.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="Three movo Instagram posts, each a travel portrait above a colored block with the movo logo."><figcaption>Social</figcaption></figure>
+  </div>
+</section>
+
+<!-- ── App ────────────────────────────────────────────────────────────── -->
+<section class="section grid" id="app" aria-labelledby="h-app">
+  <div class="side sticky"><p class="num">08</p><h2 id="h-app">The app</h2><p>The brand in use. Onboarding in dark, planning and the trip itself in light.</p><p style="margin-top:20px"><a class="btn" href="movo-prototype.html">Open the prototype</a></p></div>
+  <div class="main">
+    <div class="group"><p class="sub">App flow</p>
+    <figure class="flow"><div class="scroll-x"><img src="brand/flow.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Flow diagram of the movo app from splash and welcome through taste check, trip setup, proposal, booking, day-by-day plan and disruption alerts."></div></figure>
+    </div>
+    <figure class="phone"><img src="brand/phone-hand-dark.jpg" width="741" height="1030" loading="lazy" decoding="async" alt="A hand holds a phone showing the movo splash screen with the color stripes."></figure>
+    <div class="app-icon-row">
+      <img class="construction" src="brand/appicon-construction.svg" width="675" height="675" loading="lazy" alt="App icon construction grid with the movo arrow mark inside concentric circles.">
+      <div class="icons-dl">
+        <img class="icon" src="brand/movo-app-icon.svg" width="147" height="147" alt="movo app icon: a white arrow mark on orange.">
+        <a class="btn btn--ghost" href="brand/movo-app-icon.svg" download="movo-app-icon.svg">Download icon · SVG</a>
+      </div>
+    </div>
+    <div class="group"><div class="screens-head"><p class="sub">Onboarding · dark</p><span style="font-size:13px;color:var(--muted)">8 screens · scroll sideways</span></div>
+    <div class="screens" id="screens-dark"></div></div>
+    <div class="group"><div class="screens-head"><p class="sub">Planning and the trip · light</p><span style="font-size:13px;color:var(--muted)">11 screens</span></div>
+    <div class="screens" id="screens-light"></div></div>
   </div>
 </section>
 
