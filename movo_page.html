@@ -242,7 +242,7 @@
   .screens figure { flex: 0 0 calc(3 * var(--cw) + 2 * var(--gutter)); scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; }
   .screens img { width: 100%; height: auto; }
   .screens figcaption { font-size: 13px; color: var(--muted); }
-  .phone { grid-column: 1 / 5; background: var(--ink); }
+  .phone { grid-column: 1 / -1; }
   .phone img { width: 100%; height: auto; }
   .phone img { width: 100%; height: auto; }
 
@@ -257,7 +257,7 @@
   .research { margin-top: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 40px; align-items: start; }
   .research .copy { max-width: 34ch; }
   .research .col > .copy + .copy { margin-top: 40px; }
-  .flow { overflow: hidden; background: #0f0f0e; }
+  .flow { overflow: hidden; }
   .flow .scroll-x { overflow-x: auto; }
   .flow img { width: 100%; min-width: 900px; height: auto; }
 
@@ -297,7 +297,6 @@
     .app-icon-row .construction { grid-column: 1 / -1; } .app-icon-row .icons-dl { grid-column: 1 / -1; }
     .screens figure { flex-basis: calc(2 * var(--cw) + var(--gutter)); }
     .research { grid-template-columns: 1fr; }
-    .phone { grid-column: 1 / -1; }
   }
   @media (max-width: 560px) {
     .lockup, .ramp-col { grid-column: 1 / -1; }
@@ -541,10 +540,10 @@
 <section class="section grid" id="app" aria-labelledby="h-app">
   <div class="side sticky"><p class="num">08</p><h2 id="h-app">The app</h2><p>The brand in use. Onboarding in dark, planning and the trip itself in light.</p><p style="margin-top:20px"><a class="btn" href="movo-prototype.html">Open the prototype</a></p></div>
   <div class="main">
+    <figure class="phone"><img src="brand/phone-hand.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="A hand holds a phone showing the movo splash screen with the color stripes."></figure>
     <div class="group">
-    <figure class="flow"><div class="scroll-x"><img src="brand/flow.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Flow diagram of the movo app from splash and welcome through taste check, trip setup, proposal, booking, day-by-day plan and disruption alerts."></div></figure>
+    <figure class="flow"><div class="scroll-x"><img src="brand/flow.png" width="3322" height="1573" loading="lazy" decoding="async" alt="Flow diagram of the movo app from splash and welcome through taste check, trip setup, proposal, booking, day-by-day plan and disruption alerts."></div></figure>
     </div>
-    <figure class="phone"><img src="brand/phone-hand-dark.jpg" width="741" height="1030" loading="lazy" decoding="async" alt="A hand holds a phone showing the movo splash screen with the color stripes."></figure>
     <div class="app-icon-row">
       <img class="construction" src="brand/appicon-construction.svg" width="675" height="675" loading="lazy" alt="App icon construction grid with the movo arrow mark inside concentric circles.">
       <div class="icons-dl">
