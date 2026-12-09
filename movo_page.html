@@ -240,7 +240,7 @@
   .flip video { width: min(88vw, calc((100vh - 140px) * 16 / 9)); aspect-ratio: 16 / 9; background: var(--ink); display: block; }
 
   /* ── supergraphic: the animated divider ────────────────────────────── */
-  .super { position: relative; height: clamp(220px, 24vw, 420px); overflow: hidden; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+  .super { position: relative; height: clamp(320px, 42vw, 800px); overflow: hidden; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
   .super canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
   /* ── examples ───────────────────────────────────────────────────────── */
@@ -683,6 +683,7 @@
     const ramp = (list, v) => { const x = Math.min(Math.max(v, 0), 0.9999) * (list.length - 1); const i = Math.floor(x); return mix(list[i], list[i+1], x - i); };
     const css = c => `rgb(${c[0]|0},${c[1]|0},${c[2]|0})`;
     let W = 0, H = 0, dpr = 1, gap = 32, ox = 0, t0 = performance.now(), running = false, reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mouse = { x: -1e4, y: -1e4, tx: -1e4, ty: -1e4, on: 0 };   // pointer: dots near it swell and warm up, with a soft lag
     const size = () => {
       dpr = Math.min(devicePixelRatio || 1, 2);
       W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -697,15 +698,20 @@
       const b1 = ramp(bgs, (Math.sin(t * 0.07) + 1) / 2), b2 = ramp(bgs, (Math.cos(t * 0.05 + 2) + 1) / 2);
       const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, css(b1)); g.addColorStop(1, css(b2));
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      const r0 = gap * 0.46;
+      // the pointer eases toward where the mouse is, so the ripple lags and settles
+      mouse.x += (mouse.tx - mouse.x) * 0.12; mouse.y += (mouse.ty - mouse.y) * 0.12;
+      const reach = gap * 7, r0 = gap * 0.46;
       for (let y = gap / 2; y < H; y += gap) {
         for (let x = ox - Math.floor(ox / gap) * gap; x < W; x += gap) {
           const u = x / W, v = y / H;
           const f1 = Math.sin(u * 7.0 + t * 0.55) + Math.sin(v * 5.0 - t * 0.40) + Math.sin((u + v) * 4.0 + t * 0.30);   // size
           const f2 = Math.sin(u * 3.0 - t * 0.22) + Math.sin(v * 4.5 + t * 0.17) + Math.cos((u - v) * 5.0 + t * 0.26);   // colour
-          const sz = Math.pow((f1 + 3) / 6, 1.6);           // 0..1, biased small so the field has air
+          let sz = Math.pow((f1 + 3) / 6, 1.6);             // 0..1, biased small so the field has air
+          let hue = (f2 + 3) / 6;
+          const dx = x - mouse.x, dy = y - mouse.y, dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < reach) { const k = (1 - dist / reach); const e = k * k * (3 - 2 * k); sz = sz + (1.15 - sz) * e; hue = hue + (0.45 - hue) * e * 0.8; }
           const r = r0 * (0.12 + 0.88 * sz);
-          ctx.fillStyle = css(ramp(dots, (f2 + 3) / 6));
+          ctx.fillStyle = css(ramp(dots, hue));
           ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
         }
       }
@@ -714,6 +720,8 @@
     size(); frame(performance.now());
     new IntersectionObserver(([e]) => { const was = running; running = e.isIntersecting; if (running && !was) requestAnimationFrame(frame); }).observe(cv);
     window.addEventListener('resize', () => { size(); if (!running || reduced) frame(performance.now()); });
+    cv.addEventListener('pointermove', e => { const b = cv.getBoundingClientRect(); mouse.tx = e.clientX - b.left; mouse.ty = e.clientY - b.top; if (reduced) frame(performance.now()); });
+    cv.addEventListener('pointerleave', () => { mouse.tx = -1e4; mouse.ty = -1e4; });
   })();
 
   document.querySelectorAll('.scroll-ctl').forEach(ctl => {
