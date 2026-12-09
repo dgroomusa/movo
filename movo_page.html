@@ -242,7 +242,7 @@
   .screens figure { flex: 0 0 calc(3 * var(--cw) + 2 * var(--gutter)); scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; }
   .screens img { width: 100%; height: auto; border-radius: 18px; }
   .screens figcaption { font-size: 13px; color: var(--muted); }
-  .phone { grid-column: 1 / -1; }
+  .phone { grid-column: 1 / -1; background: var(--ink); }
   .phone img { width: 100%; height: auto; }
 
   /* ── process ────────────────────────────────────────────────────────── */
@@ -481,6 +481,7 @@
 <section class="section grid" id="app" aria-labelledby="h-app">
   <div class="side sticky"><p class="num">07</p><h2 id="h-app">The app</h2><p>The brand in use. Onboarding in dark, planning and the trip itself in light.</p><p style="margin-top:20px"><a class="btn" href="movo-prototype.html">Open the prototype</a></p></div>
   <div class="main">
+    <figure class="phone"><img src="brand/phone-hand-dark.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="A hand holds a phone showing the movo splash screen with the color stripes."></figure>
     <div class="app-icon-row">
       <img class="construction" src="brand/appicon-construction.svg" width="675" height="675" loading="lazy" alt="App icon construction grid with the movo arrow mark inside concentric circles.">
       <div class="icons-dl">
@@ -492,7 +493,6 @@
     <div class="screens" id="screens-dark"></div></div>
     <div class="group"><div class="screens-head"><p class="sub">Planning and the trip · light</p><span style="font-size:13px;color:var(--muted)">11 screens</span></div>
     <div class="screens" id="screens-light"></div></div>
-    <figure class="phone"><img src="brand/phone-hand.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="A hand holds a phone showing the movo splash screen with the color stripes."></figure>
   </div>
 </section>
 
