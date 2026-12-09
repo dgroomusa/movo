@@ -253,7 +253,9 @@
   details.process summary p { font-size: 14px; color: var(--text-2); margin-top: 4px; }
   details.process summary .chev { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1px rgba(253, 253, 251, 0.25); transition: transform 160ms; }
   details.process[open] summary .chev { transform: rotate(180deg); }
-  .research { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px var(--gutter); align-items: start; }
+  .research { margin-top: 40px; display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; column-gap: var(--gutter); row-gap: 40px; align-items: start; }
+  .research .col { grid-column: span 3; }
+  .research .copy { max-width: 34ch; }
   .research .col > .copy + .copy { margin-top: 40px; }
   .flow { margin-top: clamp(32px, 4vw, 64px); overflow: hidden; background: #0f0f0e; }
   .flow .scroll-x { overflow-x: auto; }
@@ -294,7 +296,7 @@
     .g-6.tall, .g-3.tall { grid-row: span 1; }
     .app-icon-row .construction { grid-column: 1 / -1; } .app-icon-row .icons-dl { grid-column: 1 / -1; }
     .screens figure { flex-basis: calc(2 * var(--cw) + var(--gutter)); }
-    .research { grid-template-columns: 1fr; }
+    .research .col { grid-column: 1 / -1; }
   }
   @media (max-width: 560px) {
     .lockup, .ramp-col { grid-column: 1 / -1; }
@@ -504,31 +506,14 @@
     <details class="process">
       <summary><div><p class="sub">Research and flow</p><p>Open to read the summary and see the app flow.</p></div><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5l5 5 5-5"/></svg></span></summary>
       <div class="research">
-        <div class="col"><div class="copy">
-          <p class="kicker">Industry</p><div class="gap"></div>
-          <p class="strong">AI Travel &amp; Trip Planning</p>
-          <p>The travel industry is shifting from search-based planning ("find me a hotel") toward recommendation-based planning ("build me the perfect trip").</p>
-          <div class="gap"></div><p class="strong">Consumers:</p>
-          <ul><li>Too many booking options</li><li>Fragmented travel tools</li><li>Generic recommendations</li><li>Time-consuming research</li></ul>
-          <div class="gap"></div><p class="strong">Trends:</p>
-          <ul><li>Hyper-personalized travel</li><li>AI itinerary generation</li><li>Predictive travel recommendations</li><li>Real-time trip adjustments</li><li>Voice-based travel assistants</li><li>Sustainable travel suggestions</li><li>Personalized loyalty programs</li><li>Seamless booking ecosystems</li></ul>
-        </div></div>
         <div class="col">
           <div class="copy">
-            <p class="kicker">Primary Audience</p><div class="gap"></div>
-            <p class="strong">Modern Explorers (25–60)</p>
-            <ul><li>Tech-savvy</li><li>Frequent travelers</li><li>Digital-first lifestyle</li><li>Value experiences over possessions</li><li>Use multiple travel apps</li></ul>
-            <div class="gap"></div><p class="strong">Goals:</p><ul><li>Save planning time</li><li>Discover unique experiences</li><li>Travel confidently</li></ul>
-            <div class="gap"></div><p class="strong">Pain Points:</p><ul><li>Research fatigue</li><li>Decision overload</li><li>Lack of personalization</li></ul>
-          </div>
-          <div class="copy">
-            <p class="kicker">Secondary Audience</p><div class="gap"></div>
-            <p class="strong">Business Travelers</p>
-            <div class="gap"></div><p class="strong">Goals:</p><ul><li>Efficient planning</li><li>Last-minute flexibility</li></ul>
-            <div class="gap"></div><p class="strong">Pain Points:</p><ul><li>Constant itinerary changes</li><li>Managing bookings</li></ul>
+            <p class="kicker">Opportunity</p><div class="gap"></div>
+            <p>Most travel tools focus on booking.</p><p>Few focus on becoming a trusted travel companion.</p>
+            <div class="gap"></div><p class="strong">Positioning:</p>
+            <ul><li>"The AI that knows how you travel."</li><li>Make the brand feel less like a booking platform and more like “an AI co-pilot for life experiences.”</li><li>Should be a richer visual identity opportunities than another travel-booking brand.</li></ul>
           </div>
         </div>
-        <div class="col">
           <div class="copy">
             <p class="kicker">Competitors</p><div class="gap"></div>
             <p class="strong">Direct</p>
@@ -546,6 +531,41 @@
             <div class="gap"></div><p class="strong">Positioning:</p>
             <ul><li>"The AI that knows how you travel."</li><li>Make the brand feel less like a booking platform and more like “an AI co-pilot for life experiences.”</li><li>Should be a richer visual identity opportunities than another travel-booking brand.</li></ul>
           </div>
+        </div>
+        </div>
+        <div class="col">
+          <div class="copy">
+          <p class="kicker">Industry</p><div class="gap"></div>
+          <p class="strong">AI Travel &amp; Trip Planning</p>
+          <p>The travel industry is shifting from search-based planning ("find me a hotel") toward recommendation-based planning ("build me the perfect trip").</p>
+          <div class="gap"></div><p class="strong">Consumers:</p>
+          <ul><li>Too many booking options</li><li>Fragmented travel tools</li><li>Generic recommendations</li><li>Time-consuming research</li></ul>
+          <div class="gap"></div><p class="strong">Trends:</p>
+          <ul><li>Hyper-personalized travel</li><li>AI itinerary generation</li><li>Predictive travel recommendations</li><li>Real-time trip adjustments</li><li>Voice-based travel assistants</li><li>Sustainable travel suggestions</li><li>Personalized loyalty programs</li><li>Seamless booking ecosystems</li></ul>
+        </div></div>
+        </div>
+        <div class="col">
+          <div class="copy">
+            <p class="kicker">Primary Audience</p><div class="gap"></div>
+            <p class="strong">Modern Explorers (25–60)</p>
+            <ul><li>Tech-savvy</li><li>Frequent travelers</li><li>Digital-first lifestyle</li><li>Value experiences over possessions</li><li>Use multiple travel apps</li></ul>
+            <div class="gap"></div><p class="strong">Goals:</p><ul><li>Save planning time</li><li>Discover unique experiences</li><li>Travel confidently</li></ul>
+            <div class="gap"></div><p class="strong">Pain Points:</p><ul><li>Research fatigue</li><li>Decision overload</li><li>Lack of personalization</li></ul>
+          </div>
+          <div class="copy">
+            <p class="kicker">Secondary Audience</p><div class="gap"></div>
+            <p class="strong">Business Travelers</p>
+            <div class="gap"></div><p class="strong">Goals:</p><ul><li>Efficient planning</li><li>Last-minute flexibility</li></ul>
+            <div class="gap"></div><p class="strong">Pain Points:</p><ul><li>Constant itinerary changes</li><li>Managing bookings</li></ul>
+          </div>
+        </div>
+          <div class="copy">
+            <p class="kicker">Secondary Audience</p><div class="gap"></div>
+            <p class="strong">Business Travelers</p>
+            <div class="gap"></div><p class="strong">Goals:</p><ul><li>Efficient planning</li><li>Last-minute flexibility</li></ul>
+            <div class="gap"></div><p class="strong">Pain Points:</p><ul><li>Constant itinerary changes</li><li>Managing bookings</li></ul>
+          </div>
+        </div>
         </div>
       </div>
       <figure class="flow"><div class="scroll-x"><img src="brand/flow.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Flow diagram of the movo app from splash and welcome through taste check, trip setup, proposal, booking, day-by-day plan and disruption alerts."></div></figure>
