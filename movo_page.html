@@ -253,8 +253,7 @@
   details.process summary p { font-size: 14px; color: var(--text-2); margin-top: 4px; }
   details.process summary .chev { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1px rgba(253, 253, 251, 0.25); transition: transform 160ms; }
   details.process[open] summary .chev { transform: rotate(180deg); }
-  .research { margin-top: 40px; display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; column-gap: var(--gutter); row-gap: 40px; align-items: start; }
-  .research .col { grid-column: span 3; }
+  .research { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 40px; align-items: start; }
   .research .copy { max-width: 34ch; }
   .research .col > .copy + .copy { margin-top: 40px; }
   .flow { margin-top: clamp(32px, 4vw, 64px); overflow: hidden; background: #0f0f0e; }
@@ -296,7 +295,7 @@
     .g-6.tall, .g-3.tall { grid-row: span 1; }
     .app-icon-row .construction { grid-column: 1 / -1; } .app-icon-row .icons-dl { grid-column: 1 / -1; }
     .screens figure { flex-basis: calc(2 * var(--cw) + var(--gutter)); }
-    .research .col { grid-column: 1 / -1; }
+    .research { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
     .lockup, .ramp-col { grid-column: 1 / -1; }
