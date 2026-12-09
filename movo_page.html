@@ -239,19 +239,9 @@
   .flip .frame { padding: 56px var(--pad); }
   .flip video { width: min(88vw, calc((100vh - 140px) * 16 / 9)); aspect-ratio: 16 / 9; background: var(--ink); display: block; }
 
-  /* ── dot posters: the animated divider ─────────────────────────────── */
-  .posters { padding-block: 0; border-top: 1px solid var(--hairline); }
-  .posters .wall { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: var(--gutter); padding-block: var(--gutter); }
-  .poster-tile { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--p-bg, #2d2c28); transition: background 900ms cubic-bezier(.4, 0, .2, 1); }
-  .poster-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,.07), transparent 40%, rgba(0,0,0,.08)); pointer-events: none; }
-  .poster-tile .dots { position: absolute; inset: 9%; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); gap: 6%; }
-  .poster-tile .dots i { display: block; border-radius: 50%; background: var(--p-dot, #fe6c30); transform: scale(0); transition: transform 600ms cubic-bezier(.34, 1.4, .64, 1), background 900ms cubic-bezier(.4, 0, .2, 1); }
-  .poster-tile .dots i.on { transform: scale(1); }
-  .poster-tile .mini { position: absolute; left: 9%; bottom: 7%; display: grid; grid-template-columns: repeat(3, 4px); gap: 2px; }
-  .poster-tile .mini i { width: 4px; height: 4px; border-radius: 50%; background: var(--p-dot, #fe6c30); opacity: 0; transition: opacity 400ms; }
-  .poster-tile .mini i.on { opacity: 1; }
-  .poster-tile .n { position: absolute; right: 9%; bottom: 7%; font: 600 10px/1 var(--text); letter-spacing: .08em; color: var(--p-dot, #fe6c30); opacity: .8; }
-  @media (prefers-reduced-motion: reduce) { .poster-tile, .poster-tile .dots i, .poster-tile .mini i { transition: none; } }
+  /* ── supergraphic: the animated divider ────────────────────────────── */
+  .super { position: relative; height: clamp(220px, 24vw, 420px); overflow: hidden; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+  .super canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
   /* ── examples ───────────────────────────────────────────────────────── */
   .main.examples { row-gap: var(--gutter); }
@@ -554,9 +544,9 @@
   </div>
 </section>
 
-<!-- ── Dot posters divider ───────────────────────────────────────────── -->
-<section class="posters grid" aria-label="Pattern: dots in the movo palette">
-  <div class="wall" id="dot-wall"></div>
+<!-- ── Supergraphic divider ─────────────────────────────────────────── -->
+<section class="super" aria-label="Pattern: a breathing field of dots in the movo palette">
+  <canvas id="super"></canvas>
 </section>
 
 <!-- ── Examples ───────────────────────────────────────────────────────── -->
@@ -682,50 +672,48 @@
   const screens = (set, names) => names.map((n, i) => `<figure><img src="brand/screen-${set}-${String(i+1).padStart(2,'0')}.png" width="379" height="820" loading="lazy" decoding="async" alt="${n}"></figure>`).join('');
   document.getElementById('screens-dark').innerHTML = screens('dark', dark);
   document.getElementById('screens-light').innerHTML = screens('light', light);
-  // Dot posters: twelve tiles (four on phones), each a poster in a palette pair with a count of dots.
-  // Every beat a wave runs across the wall: new pair, new count, dots popping in or out.
+  // Supergraphic: a grid of dots on the page's column rhythm. Three slow wave fields drive each dot's
+  // size and colour; the background drifts through the deep palette. Runs only while on screen.
   (() => {
-    const wall = document.getElementById('dot-wall');
-    const pairs = [
-      ['#fe6c30','#2e3524'],['#e8ab46','#2d2c28'],['#e4737b','#2d2c28'],['#67a397','#f6f4ef'],
-      ['#f6f4ef','#3e7a67'],['#2d2c28','#fe6c30'],['#fff1b4','#e4737b'],['#2e3524','#accab2'],
-      ['#accab2','#2e3524'],['#f49ca0','#fe6c30'],['#cdba4e','#2d2c28'],['#3e7a67','#fff1b4'],
-      ['#fe6c30','#f6f4ef'],['#2d2c28','#f49ca0'],['#e8ab46','#f6f4ef'],['#f6f4ef','#fe6c30']
-    ];
-    const cols = () => (matchMedia('(max-width: 820px)').matches ? 4 : 12);
-    let tiles = [];
-    const build = () => {
-      wall.innerHTML = ''; tiles = [];
-      for (let i = 0; i < cols(); i++) {
-        const t = document.createElement('div'); t.className = 'poster-tile';
-        t.innerHTML = '<div class="dots">' + '<i></i>'.repeat(12) + '</div><div class="mini">' + '<i></i>'.repeat(12) + '</div><span class="n"></span>';
-        wall.appendChild(t); tiles.push(t);
+    const cv = document.getElementById('super'), ctx = cv.getContext('2d');
+    const hex = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+    const bgs = ['#2e3524','#3e7a67','#8c3410','#2d2c28','#983139','#55490b'].map(hex);          // background drift
+    const dots = ['#f6f4ef','#fff1b4','#e8ab46','#fe6c30','#e4737b','#accab2','#67a397'].map(hex); // dot ramp
+    const mix = (a, b, t) => [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t];
+    const ramp = (list, v) => { const x = Math.min(Math.max(v, 0), 0.9999) * (list.length - 1); const i = Math.floor(x); return mix(list[i], list[i+1], x - i); };
+    const css = c => `rgb(${c[0]|0},${c[1]|0},${c[2]|0})`;
+    let W = 0, H = 0, dpr = 1, gap = 32, ox = 0, t0 = performance.now(), running = false, reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const size = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const pad = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pad')) || 64;
+      const cols = matchMedia('(max-width: 820px)').matches ? 4 : 12;
+      const cw = (W - 2 * pad - (cols - 1) * 16) / cols;
+      gap = (cw + 16) / 4; ox = pad;                 // four dots per column, first dot on each column line
+    };
+    const frame = now => {
+      const t = (now - t0) / 1000;
+      // background: two drifting colour poles
+      const b1 = ramp(bgs, (Math.sin(t * 0.07) + 1) / 2), b2 = ramp(bgs, (Math.cos(t * 0.05 + 2) + 1) / 2);
+      const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, css(b1)); g.addColorStop(1, css(b2));
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      const r0 = gap * 0.46;
+      for (let y = gap / 2; y < H; y += gap) {
+        for (let x = ox - Math.floor(ox / gap) * gap; x < W; x += gap) {
+          const u = x / W, v = y / H;
+          const f1 = Math.sin(u * 7.0 + t * 0.55) + Math.sin(v * 5.0 - t * 0.40) + Math.sin((u + v) * 4.0 + t * 0.30);   // size
+          const f2 = Math.sin(u * 3.0 - t * 0.22) + Math.sin(v * 4.5 + t * 0.17) + Math.cos((u - v) * 5.0 + t * 0.26);   // colour
+          const sz = Math.pow((f1 + 3) / 6, 1.6);           // 0..1, biased small so the field has air
+          const r = r0 * (0.12 + 0.88 * sz);
+          ctx.fillStyle = css(ramp(dots, (f2 + 3) / 6));
+          ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+        }
       }
-      tiles.forEach((t, i) => paint(t, i + 1, pairs[i % pairs.length]));
+      if (running && !reduced) requestAnimationFrame(frame);
     };
-    const paint = (t, n, [bg, dot]) => {
-      t.style.setProperty('--p-bg', bg); t.style.setProperty('--p-dot', dot);
-      t.querySelectorAll('.dots i').forEach((d, k) => d.classList.toggle('on', k < n));
-      t.querySelectorAll('.mini i').forEach((d, k) => d.classList.toggle('on', k < n));
-      t.querySelector('.n').textContent = String(n).padStart(2, '0');
-    };
-    let beat = 0;
-    const step = () => {
-      beat++;
-      tiles.forEach((t, i) => {
-        const n = ((i + beat) % 12) + 1;
-        const pair = pairs[(i * 5 + beat * 3) % pairs.length];
-        setTimeout(() => paint(t, n, pair), i * 70);
-      });
-    };
-    build();
-    let timer = null;
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !timer && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(step, 2200);
-      if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
-    });
-    io.observe(wall);
-    let last = cols(); window.addEventListener('resize', () => { if (cols() !== last) { last = cols(); build(); } });
+    size(); frame(performance.now());
+    new IntersectionObserver(([e]) => { const was = running; running = e.isIntersecting; if (running && !was) requestAnimationFrame(frame); }).observe(cv);
+    window.addEventListener('resize', () => { size(); if (!running || reduced) frame(performance.now()); });
   })();
 
   document.querySelectorAll('.scroll-ctl').forEach(ctl => {
