@@ -267,8 +267,9 @@
   .screens img { width: 100%; height: auto; }
   .scrub { position: relative; height: 24px; cursor: pointer; touch-action: none; }
   .scrub::before { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: rgba(253, 253, 251, 0.12); }
-  .scrub .thumb { position: absolute; top: 9px; height: 6px; border-radius: 3px; background: var(--on); min-width: 24px; transition: background 120ms; }
-  .scrub:hover .thumb, .scrub.drag .thumb { background: var(--orange); }
+  .scrub .thumb { position: absolute; top: 9px; height: 6px; border-radius: 3px; background: var(--dim-sm); min-width: 24px; transition: background 120ms; }
+  .scrub:hover .thumb { background: var(--muted); }
+  .scrub.drag .thumb { background: var(--orange); }
   .phone { grid-column: 1 / -1; }
   .phone img { width: 100%; height: auto; }
   .phone img { width: 100%; height: auto; }
