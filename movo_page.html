@@ -235,6 +235,9 @@
   .lightbox .prev { left: 16px; } .lightbox .next { right: 16px; }
   .lightbox .close { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(253, 253, 251, 0.08); color: var(--on); cursor: pointer; display: grid; place-items: center; }
   .lightbox svg { width: 18px; height: 18px; }
+  .lightbox.wide .stage { width: auto; aspect-ratio: auto; background: none; overflow: visible; }   /* Examples: the whole image, uncropped */
+  .lightbox.wide img { width: auto; height: auto; max-width: calc(100vw - 2 * var(--pad) - 120px); max-height: calc(100vh - 140px); object-fit: contain; display: block; }
+  .examples button.zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 
   /* ── flip video ─────────────────────────────────────────────────────── */
   .flip .frame { padding: 56px var(--pad); }
@@ -679,9 +682,21 @@
 
   // Lightbox: click a photo, arrow through the set, Esc to close.
   const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('.cap span'), lbN = lb.querySelector('.cap b');
-  let cur = 0;
-  const show = i => { cur = (i + photos.length) % photos.length; const [n, alt] = photos[cur]; lbImg.src = `brand/photo-${String(n).padStart(2,'0')}.jpg`; lbImg.alt = alt; lbCap.textContent = alt; lbN.textContent = `${cur + 1} / ${photos.length}`; };
-  document.getElementById('gallery').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; show(+b.dataset.i); lb.showModal(); });
+  // Two sets share the viewer: the square Imagery photos, and the wide Examples shown whole.
+  const sets = {
+    photos: photos.map(([n, alt]) => ({ src: `brand/photo-${String(n).padStart(2,'0')}.jpg`, alt, cap: alt })),
+    examples: [...document.querySelectorAll('.examples figure')].map(f => { const img = f.querySelector('img'); return { src: img.getAttribute('src'), alt: img.alt, cap: f.querySelector('figcaption')?.textContent || img.alt }; })
+  };
+  let set = sets.photos, cur = 0;
+  const show = i => { cur = (i + set.length) % set.length; const p = set[cur]; lbImg.src = p.src; lbImg.alt = p.alt; lbCap.textContent = p.cap; lbN.textContent = `${cur + 1} / ${set.length}`; };
+  const open = (name, i) => { set = sets[name]; lb.classList.toggle('wide', name === 'examples'); show(i); lb.showModal(); };
+  document.getElementById('gallery').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; open('photos', +b.dataset.i); });
+  document.querySelectorAll('.examples figure').forEach((f, i) => {
+    const img = f.querySelector('img'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'zoom'; b.setAttribute('aria-label', 'Open: ' + (f.querySelector('figcaption')?.textContent || img.alt));
+    img.replaceWith(b); b.appendChild(img);
+    b.addEventListener('click', () => open('examples', i));
+  });
   lb.querySelector('.prev').addEventListener('click', () => show(cur - 1));
   lb.querySelector('.next').addEventListener('click', () => show(cur + 1));
   lb.querySelector('.close').addEventListener('click', () => lb.close());
