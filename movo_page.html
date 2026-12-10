@@ -261,14 +261,14 @@
   .app-icon-row .icons-dl { grid-column: 7 / 10; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
   .app-icon-row .icon { width: 120px; height: 120px; }
   .screens-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-  .screens { display: flex; gap: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: rgba(253, 253, 251, 0.2) transparent; }
+  .screens { display: flex; gap: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .screens::-webkit-scrollbar { display: none; }
   .screens figure { flex: 0 0 calc(3 * var(--cw) + 2 * var(--gutter)); scroll-snap-align: start; display: flex; flex-direction: column; gap: 20px; }
   .screens img { width: 100%; height: auto; }
-  .scroll-ctl { display: flex; justify-content: flex-end; gap: 8px; }
-  .scroll-ctl button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(253, 253, 251, 0.08); color: var(--on); cursor: pointer; display: grid; place-items: center; transition: background 120ms; }
-  .scroll-ctl button:hover { background: rgba(253, 253, 251, 0.16); }
-  .scroll-ctl button:disabled { opacity: 0.3; cursor: default; }
-  .scroll-ctl svg { width: 16px; height: 16px; }
+  .scrub { position: relative; height: 24px; cursor: pointer; touch-action: none; }
+  .scrub::before { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: rgba(253, 253, 251, 0.12); }
+  .scrub .thumb { position: absolute; top: 9px; height: 6px; border-radius: 3px; background: var(--on); min-width: 24px; transition: background 120ms; }
+  .scrub:hover .thumb, .scrub.drag .thumb { background: var(--orange); }
   .phone { grid-column: 1 / -1; }
   .phone img { width: 100%; height: auto; }
   .phone img { width: 100%; height: auto; }
@@ -603,11 +603,11 @@
     </div>
     <div class="group"><div class="screens-head"><p class="sub">Onboarding · dark</p><span style="font-size:13px;color:var(--muted)">8 screens</span></div>
     <div class="screens" id="screens-dark"></div>
-    <div class="scroll-ctl" data-for="screens-dark"><button type="button" class="prev" aria-label="Previous screens"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 3l-6 6 6 6"/></svg></button><button type="button" class="next" aria-label="Next screens"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3l6 6-6 6"/></svg></button></div>
+    <div class="scrub" data-for="screens-dark" role="scrollbar" aria-controls="screens-dark" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="thumb"></div></div>
     </div>
     <div class="group"><div class="screens-head"><p class="sub">Planning and the trip · light</p><span style="font-size:13px;color:var(--muted)">11 screens</span></div>
     <div class="screens" id="screens-light"></div>
-    <div class="scroll-ctl" data-for="screens-light"><button type="button" class="prev" aria-label="Previous screens"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 3l-6 6 6 6"/></svg></button><button type="button" class="next" aria-label="Next screens"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3l6 6-6 6"/></svg></button></div>
+    <div class="scrub" data-for="screens-light" role="scrollbar" aria-controls="screens-light" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="thumb"></div></div>
     </div>
   </div>
 </section>
@@ -841,13 +841,24 @@
   const matchBands = () => { document.querySelector('.end').style.minHeight = document.querySelector('.statement').offsetHeight + 'px'; };
   matchBands(); window.addEventListener('resize', matchBands); document.fonts && document.fonts.ready.then(matchBands);
 
-  document.querySelectorAll('.scroll-ctl').forEach(ctl => {
-    const row = document.getElementById(ctl.dataset.for), prev = ctl.querySelector('.prev'), next = ctl.querySelector('.next');
-    const step = () => row.querySelector('figure').getBoundingClientRect().width + 16;
-    const update = () => { prev.disabled = row.scrollLeft <= 2; next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 2; };
-    prev.addEventListener('click', () => row.scrollBy({ left: -step(), behavior: 'smooth' }));
-    next.addEventListener('click', () => row.scrollBy({ left: step(), behavior: 'smooth' }));
+  // Scrub bars under the screen rows: the thumb mirrors the row's scroll; drag it, click the track, or use arrow keys.
+  document.querySelectorAll('.scrub').forEach(bar => {
+    const row = document.getElementById(bar.dataset.for), thumb = bar.querySelector('.thumb');
+    const update = () => {
+      const max = row.scrollWidth - row.clientWidth; const W = bar.clientWidth;
+      const tw = Math.max(24, W * row.clientWidth / row.scrollWidth); thumb.style.width = tw + 'px';
+      const p = max > 0 ? row.scrollLeft / max : 0; thumb.style.left = p * (W - tw) + 'px';
+      bar.setAttribute('aria-valuenow', Math.round(p * 100));
+    };
+    let dragging = false, grab = 0;
+    const toScroll = clientX => { const r = bar.getBoundingClientRect(); const tw = thumb.offsetWidth; const p = Math.min(1, Math.max(0, (clientX - r.left - grab) / (r.width - tw))); row.scrollLeft = p * (row.scrollWidth - row.clientWidth); };
+    bar.addEventListener('pointerdown', e => { const t = thumb.getBoundingClientRect(); grab = (e.clientX >= t.left && e.clientX <= t.right) ? e.clientX - t.left : thumb.offsetWidth / 2; dragging = true; bar.classList.add('drag'); bar.setPointerCapture(e.pointerId); row.style.scrollSnapType = 'none'; toScroll(e.clientX); });
+    bar.addEventListener('pointermove', e => { if (dragging) toScroll(e.clientX); });
+    const stop = () => { if (!dragging) return; dragging = false; bar.classList.remove('drag'); row.style.scrollSnapType = ''; };
+    bar.addEventListener('pointerup', stop); bar.addEventListener('pointercancel', stop);
+    bar.addEventListener('keydown', e => { const step = row.querySelector('figure').getBoundingClientRect().width + 16; if (e.key === 'ArrowRight') { row.scrollBy({ left: step, behavior: 'smooth' }); e.preventDefault(); } if (e.key === 'ArrowLeft') { row.scrollBy({ left: -step, behavior: 'smooth' }); e.preventDefault(); } });
     row.addEventListener('scroll', update, { passive: true }); window.addEventListener('resize', update); update();
+    row.querySelectorAll('img').forEach(i => i.addEventListener('load', update, { once: true }));
   });
 
   const links = [...document.querySelectorAll('.nav a[href^="#"]')].filter(a => a.getAttribute('href') !== '#top');
