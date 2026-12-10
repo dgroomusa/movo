@@ -39,7 +39,8 @@
     --step: calc(var(--cw) + var(--gutter));
     --line: rgba(253, 253, 251, 0.035);
     --nav-h: 56px;
-    --block: clamp(48px, 6vw, 104px);   /* one vertical module: section padding and the gap between groups */
+    --block: clamp(48px, 6vw, 104px);   /* one vertical module: the gap between groups inside a section */
+    --section: clamp(64px, 8vw, 140px); /* the section break: padded top and bottom, so adjacent sections sit 2x this apart */
   }
   @font-face {
     font-family: "Stack Sans Notch Fallback";
@@ -82,7 +83,7 @@
   .span-3 { grid-column: span 3; } .span-6 { grid-column: span 6; } .span-9 { grid-column: span 9; }
   .side.sticky { position: sticky; top: calc(var(--nav-h) + 28px); align-self: start; }
 
-  .section { padding-block: var(--block); border-top: 1px solid var(--hairline); }
+  .section { padding-block: var(--section); border-top: 1px solid var(--hairline); }
   .side .num { font-size: 13px; color: var(--muted); letter-spacing: 0.08em; }
   .side h2 { margin-top: 6px; font-family: var(--notch); font-weight: 700; color: var(--label); font-size: clamp(26px, 2.2vw, 40px); line-height: 1.05; letter-spacing: -0.01em; }
   .side p { margin-top: 14px; max-width: 30ch; font-size: 15px; color: var(--text-2); padding-right: var(--gutter); }
@@ -188,7 +189,7 @@
   .r7 { font-family: var(--text); font-weight: 400; font-size: 13px; }
   .r8 { font-family: var(--text); font-weight: 600; font-size: 11px; letter-spacing: 0.127em; text-transform: uppercase; }
 
-  .poster { padding-block: var(--block); border-top: 1px solid var(--hairline); }
+  .poster { padding-block: var(--section); border-top: 1px solid var(--hairline); }
   .poster .side { display: flex; justify-content: space-between; flex-direction: column; gap: 16px; }
   .poster .side .brand { font-family: var(--notch); font-weight: 700; font-size: 22px; color: var(--orange); }
   .poster .side .meta, .poster-foot span { font-size: 14px; color: var(--muted); }
