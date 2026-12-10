@@ -847,7 +847,7 @@
     const row = document.getElementById(bar.dataset.for), thumb = bar.querySelector('.thumb');
     const update = () => {
       const max = row.scrollWidth - row.clientWidth; const W = bar.clientWidth;
-      const tw = Math.max(24, W * row.clientWidth / row.scrollWidth); thumb.style.width = tw + 'px';
+      const fig = row.querySelector('figure'); const tw = Math.min(W, fig ? fig.getBoundingClientRect().width : 24); thumb.style.width = tw + 'px';   // one screen wide
       const p = max > 0 ? row.scrollLeft / max : 0; thumb.style.left = p * (W - tw) + 'px';
       bar.setAttribute('aria-valuenow', Math.round(p * 100));
     };
