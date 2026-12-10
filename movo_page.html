@@ -266,9 +266,9 @@
   .screens figure { flex: 0 0 calc(3 * var(--cw) + 2 * var(--gutter)); scroll-snap-align: start; display: flex; flex-direction: column; gap: 20px; }
   .screens img { width: 100%; height: auto; }
   .scrub { position: relative; height: 24px; cursor: pointer; touch-action: none; }
-  .scrub::before { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: rgba(253, 253, 251, 0.12); }
-  .scrub .thumb { position: absolute; top: 9px; height: 6px; border-radius: 3px; background: var(--dim-sm); min-width: 24px; transition: background 120ms; }
-  .scrub:hover .thumb { background: var(--muted); }
+  .scrub::before { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: rgba(253, 253, 251, 0.08); }
+  .scrub .thumb { position: absolute; top: 11px; height: 2px; border-radius: 1px; background: rgba(253, 253, 251, 0.32); min-width: 24px; transition: background 120ms; }
+  .scrub:hover .thumb { background: rgba(253, 253, 251, 0.5); }
   .scrub.drag .thumb { background: var(--orange); }
   .phone { grid-column: 1 / -1; }
   .phone img { width: 100%; height: auto; }
