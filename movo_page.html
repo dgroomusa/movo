@@ -868,10 +868,18 @@
 
   const links = [...document.querySelectorAll('.nav a[href^="#"]')].filter(a => a.getAttribute('href') !== '#top');
   const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) links.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id ? 'true' : 'false')); });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  targets.forEach(t => io.observe(t));
+  // Highlight the section whose top has passed 45% of the viewport; above the first one (the hero), nothing is lit.
+  let navTick = false;
+  const markNav = () => {
+    navTick = false;
+    const line = innerHeight * 0.45;
+    let id = null;
+    targets.forEach(t => { if (t.getBoundingClientRect().top <= line) id = t.id; });
+    links.forEach(a => a.setAttribute('aria-current', id && a.getAttribute('href') === '#' + id ? 'true' : 'false'));
+  };
+  addEventListener('scroll', () => { if (!navTick) { navTick = true; requestAnimationFrame(markNav); } }, { passive: true });
+  addEventListener('resize', markNav);
+  markNav();
 </script>
 </body>
 </html>
